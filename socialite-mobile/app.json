@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Socialite",
+    "slug": "socialite",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "socialite",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0e1014"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.socialite"
+    },
+    "android": {
+      "package": "com.yourname.socialite"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
