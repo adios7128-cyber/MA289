@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Socialite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Left rail: the list of services -->
+      <nav id="sidebar" aria-label="Services">
+        <div class="brand">
+          <div class="brand-logo">S</div>
+          <span class="brand-name">Socialite</span>
+        </div>
+
+        <div id="service-list" class="service-list"></div>
+
+        <div class="sidebar-footer">
+          <button id="add-service" class="rail-btn" title="Add a service">＋</button>
+          <button id="toggle-theme" class="rail-btn" title="Toggle light / dark">◐</button>
+        </div>
+      </nav>
+
+      <!-- Main column: toolbar + the embedded web views -->
+      <main id="main">
+        <header id="toolbar">
+          <div class="nav-group">
+            <button id="nav-back" class="tool-btn" title="Back" disabled>‹</button>
+            <button id="nav-forward" class="tool-btn" title="Forward" disabled>›</button>
+            <button id="nav-reload" class="tool-btn" title="Reload">⟳</button>
+            <button id="nav-home" class="tool-btn" title="Go to service home">⌂</button>
+          </div>
+          <div id="address" class="address" title=""></div>
+          <div class="nav-group">
+            <button id="nav-external" class="tool-btn" title="Open in default browser">↗</button>
+          </div>
+          <div id="progress" class="progress hidden"></div>
+        </header>
+
+        <section id="views"></section>
+
+        <!-- Empty state shown before any service is selected -->
+        <section id="welcome" class="welcome hidden">
+          <div class="welcome-card">
+            <h1>Welcome to Socialite</h1>
+            <p>All your social apps in one place. Pick a service on the left to get started.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal for adding a custom service -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>Add a service</h2>
+        <label>
+          Name
+          <input id="svc-name" type="text" placeholder="e.g. Mastodon" autocomplete="off" />
+        </label>
+        <label>
+          URL
+          <input id="svc-url" type="text" placeholder="https://mastodon.social" autocomplete="off" />
+        </label>
+        <p id="modal-error" class="modal-error"></p>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn ghost">Cancel</button>
+          <button id="modal-save" class="btn primary">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
