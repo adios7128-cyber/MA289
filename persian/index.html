@@ -79,6 +79,17 @@ a{color:var(--fayruz)}
 }
 .stat b{color:var(--ink); font-weight:500}
 .stat.hot{background:var(--saffron-soft); border-color:var(--saffron); color:var(--saffron)}
+.stat.toggle{cursor:pointer; font-family:var(--mono)}
+.stat.toggle:hover{border-color:var(--ink-3); color:var(--ink)}
+.stat.toggle[aria-pressed="true"]{background:var(--fayruz-soft); border-color:var(--fayruz); color:var(--fayruz)}
+.bigplay{
+  appearance:none; cursor:pointer; display:grid; place-items:center; gap:6px;
+  width:132px; height:132px; border-radius:50%; font-family:var(--body); font-size:13px;
+  background:var(--fayruz-soft); border:1px solid var(--fayruz); color:var(--fayruz);
+}
+.bigplay:hover{filter:brightness(.97)}
+.bigplay .glyph{font-size:40px; line-height:1}
+.bigplay.playing{box-shadow:0 0 0 6px var(--fayruz-soft)}
 .stat.hot b{color:var(--saffron)}
 
 .tabs{
@@ -308,6 +319,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
       <span class="stat" id="stat-deck" title="Cards you have starred into your drill deck">deck <b>0</b></span>
       <span class="stat" id="stat-due" title="Cards scheduled for review today">due <b>0</b></span>
       <span class="stat hot" id="stat-learned" title="Cards you have answered correctly at least three times in a row">learned <b>0</b></span>
+      <button class="stat toggle" id="slow-toggle" aria-pressed="false" title="Play every recording at two-thirds speed">🐢 slow</button>
     </div>
   </div>
 </header>
@@ -327,7 +339,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
       <div>
         <div class="eyebrow">Step one</div>
         <h2>The 32 letters</h2>
-        <p>Persian reads <b>right to left</b>. Letters change shape depending on where they sit in a word — tap any letter for its four forms and a word that uses it. Seven letters (marked <b>no-join</b>) never connect to the letter on their left, which is why words break into visible chunks.</p>
+        <p>Persian reads <b>right to left</b>. Letters change shape depending on where they sit in a word — tap any letter for its four forms, a word that uses it, and its name read aloud. Seven letters (marked <b>no-join</b>) never connect to the letter on their left, which is why words break into visible chunks.</p>
       </div>
       <button class="btn btn-primary" id="drill-letters">Drill all letters →</button>
     </div>
@@ -393,7 +405,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
       <div>
         <div class="eyebrow">Say something today</div>
         <h2>Everyday phrases</h2>
-        <p>Whole units — don't dissect them yet. Where Persian politeness (<span class="fa">تعارف</span> <span class="tr">ta'ârof</span>) is doing something English doesn't, there's a note on what is really being said.</p>
+        <p>Whole units — don't dissect them yet. Every one is recorded; press 🐢 in the header to hear it at two-thirds speed. Where Persian politeness (<span class="fa">تعارف</span> <span class="tr">ta'ârof</span>) is doing something English doesn't, there's a note on what is really being said.</p>
       </div>
       <button class="btn btn-primary" id="drill-phrases">Drill starred phrases →</button>
     </div>
@@ -411,7 +423,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
       <div>
         <div class="eyebrow">Spaced repetition</div>
         <h2>Drill</h2>
-        <p>Cards you get right move up a box and come back later; cards you miss drop to box one and come back today. Your progress is saved in this browser only — no account, nothing sent anywhere.</p>
+        <p>Cards you get right move up a box and come back later; cards you miss drop to box one and come back today. <b>Listen → English</b> hides the writing and plays the recording, which is the only way to practise hearing the language. Progress is saved in this browser only — no account, nothing sent anywhere.</p>
       </div>
     </div>
     <div class="card drill-setup" id="drill-setup">
@@ -425,6 +437,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
           <button class="chip" data-dir="fa-en" aria-pressed="true">Persian → English</button>
           <button class="chip" data-dir="en-fa" aria-pressed="false">English → Persian</button>
           <button class="chip" data-dir="mixed" aria-pressed="false">Mixed</button>
+          <button class="chip" data-dir="listen" aria-pressed="false">Listen → English</button>
         </div>
       </div>
       <div class="field">
@@ -432,6 +445,13 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
         <div class="chips" id="mode-chips" role="group" aria-labelledby="lbl-mode">
           <button class="chip" data-mode="flip" aria-pressed="true">Flashcard (self-graded)</button>
           <button class="chip" data-mode="mc" aria-pressed="false">Multiple choice</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="lbl-play">Sound</label>
+        <div class="chips" id="play-chips" role="group" aria-labelledby="lbl-play">
+          <button class="chip" data-play="auto" aria-pressed="true">Play the Persian automatically</button>
+          <button class="chip" data-play="off" aria-pressed="false">Only when I press <span class="kbd">p</span></button>
         </div>
       </div>
       <div class="field">
@@ -458,6 +478,7 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
         <span class="prompt-kind" id="card-kind">—</span>
         <span class="pips" id="card-pips" title="Leitner box: how well you know this card"></span>
         <span class="tally" id="tally"></span>
+        <button class="btn btn-ghost" id="replay" title="Replay the recording">🔊 <span class="kbd">p</span></button>
         <button class="btn btn-ghost" id="end-drill">End session <span class="kbd">esc</span></button>
       </div>
       <div class="face" id="face" aria-live="polite"></div>
@@ -472,44 +493,46 @@ footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); colo
   <footer>
     <div>Transliteration uses <b>â</b> for the long open vowel of <span class="fa">آب</span> <span class="tr">âb</span>, <b>kh</b> for <span class="fa">خ</span>, <b>gh</b> for <span class="fa">غ / ق</span>, and <b>'</b> for the catch in <span class="fa">تعارف</span> <span class="tr">ta'ârof</span>. Stress in Persian words normally falls on the last syllable.</div>
     <div>Spoken Tehrani Persian contracts a lot of what is written here — the Verbs tab has a card on that. Progress lives in this browser's local storage.</div>
+    <div>The 353 recordings are bundled into this page and play offline. They were synthesised with <b>Piper</b> (voice <span class="tr">fa_IR-amir-medium</span>, trained on a CC0 dataset) — a neural voice, not a human one, and not a substitute for a speaker's ear. Every recording was checked against its transliteration before it went in; a handful of words that Persian spells identically (<span class="fa">نه</span> <span class="tr">na</span> / <span class="tr">noh</span>) are recorded separately so each card says the right one.</div>
   </footer>
 </div>
 <script>
 /* ===================== DATA ===================== */
 /* letter: [name, isolated, initial, medial, final, sound, joinsLeft, exFa, exTr, exEn] */
 const LETTERS = [
-["alef","ا","ا","ـا","ـا","â (or carries a/e/o)",0,"آب","âb","water"],
-["be","ب","بـ","ـبـ","ـب","b",1,"بابا","bâbâ","dad"],
-["pe","پ","پـ","ـپـ","ـپ","p",1,"پا","pâ","foot"],
-["te","ت","تـ","ـتـ","ـت","t",1,"توت","tut","mulberry"],
-["se","ث","ثـ","ـثـ","ـث","s",1,"ثانیه","sâniye","second"],
-["jim","ج","جـ","ـجـ","ـج","j",1,"جان","jân","soul, dear"],
-["che","چ","چـ","ـچـ","ـچ","ch",1,"چای","chây","tea"],
-["he jimi","ح","حـ","ـحـ","ـح","h",1,"حال","hâl","state, mood"],
-["khe","خ","خـ","ـخـ","ـخ","kh",1,"خوب","khub","good"],
-["dâl","د","د","ـد","ـد","d",0,"دست","dast","hand"],
-["zâl","ذ","ذ","ـذ","ـذ","z",0,"ذرت","zorrat","corn"],
-["re","ر","ر","ـر","ـر","r",0,"روز","ruz","day"],
-["ze","ز","ز","ـز","ـز","z",0,"زن","zan","woman"],
-["zhe","ژ","ژ","ـژ","ـژ","zh (like the s in vision)",0,"ژاله","zhâle","dew"],
-["sin","س","سـ","ـسـ","ـس","s",1,"سلام","salâm","hello"],
-["shin","ش","شـ","ـشـ","ـش","sh",1,"شب","shab","night"],
-["sâd","ص","صـ","ـصـ","ـص","s",1,"صبح","sobh","morning"],
-["zâd","ض","ضـ","ـضـ","ـض","z",1,"مریض","mariz","sick"],
-["tâ","ط","طـ","ـطـ","ـط","t",1,"طلا","talâ","gold"],
-["zâ","ظ","ظـ","ـظـ","ـظ","z",1,"ظهر","zohr","noon"],
-["eyn","ع","عـ","ـعـ","ـع","\u2018 — a catch in the throat",1,"عشق","eshgh","love"],
-["gheyn","غ","غـ","ـغـ","ـغ","gh (gargled g)",1,"غذا","ghazâ","food"],
-["fe","ف","فـ","ـفـ","ـف","f",1,"فارسی","fârsi","Persian"],
-["qâf","ق","قـ","ـقـ","ـق","gh (same sound as غ)",1,"قند","ghand","sugar cube"],
-["kâf","ک","کـ","ـکـ","ـک","k",1,"کتاب","ketâb","book"],
-["gâf","گ","گـ","ـگـ","ـگ","g",1,"گل","gol","flower"],
-["lâm","ل","لـ","ـلـ","ـل","l",1,"لب","lab","lip"],
-["mim","م","مـ","ـمـ","ـم","m",1,"من","man","I, me"],
-["nun","ن","نـ","ـنـ","ـن","n",1,"نان","nân","bread"],
-["vâv","و","و","ـو","ـو","v — or the vowel u / ow",0,"وقت","vaght","time"],
-["he do-cheshm","ه","هـ","ـهـ","ـه","h — or a final -e",1,"هفت","haft","seven"],
-["ye","ی","یـ","ـیـ","ـی","y or i",1,"یک","yek","one"]
+["alef","ا","ا","ـا","ـا","â (or carries a/e/o)",0,"آب","âb","water","الف"],
+["be","ب","بـ","ـبـ","ـب","b",1,"بابا","bâbâ","dad","بِ"],
+["pe","پ","پـ","ـپـ","ـپ","p",1,"پا","pâ","foot","پِ"],
+["te","ت","تـ","ـتـ","ـت","t",1,"توت","tut","mulberry","تِ"],
+["se","ث","ثـ","ـثـ","ـث","s",1,"ثانیه","sâniye","second","ثِ"],
+["jim","ج","جـ","ـجـ","ـج","j",1,"جان","jân","soul, dear","جیم"],
+["che","چ","چـ","ـچـ","ـچ","ch",1,"چای","chây","tea","چِ"],
+["he jimi","ح","حـ","ـحـ","ـح","h",1,"حال","hâl","state, mood","حِ"],
+["khe","خ","خـ","ـخـ","ـخ","kh",1,"خوب","khub","good","خِ"],
+["dâl","د","د","ـد","ـد","d",0,"دست","dast","hand","دال"],
+["zâl","ذ","ذ","ـذ","ـذ","z",0,"ذرت","zorrat","corn","ذال"],
+["re","ر","ر","ـر","ـر","r",0,"روز","ruz","day","رِ"],
+["ze","ز","ز","ـز","ـز","z",0,"زن","zan","woman","زِ"],
+["zhe","ژ","ژ","ـژ","ـژ","zh (like the s in vision)",0,"ژاله","zhâle","dew","ژِ"],
+["sin","س","سـ","ـسـ","ـس","s",1,"سلام","salâm","hello","سین"],
+["shin","ش","شـ","ـشـ","ـش","sh",1,"شب","shab","night","شین"],
+["sâd","ص","صـ","ـصـ","ـص","s",1,"صبح","sobh","morning","صاد"],
+["zâd","ض","ضـ","ـضـ","ـض","z",1,"مریض","mariz","sick","ضاد"],
+["tâ","ط","طـ","ـطـ","ـط","t",1,"طلا","talâ","gold","طا"],
+["zâ","ظ","ظـ","ـظـ","ـظ","z",1,"ظهر","zohr","noon","ظا"],
+["eyn","ع","عـ","ـعـ","ـع","\u2018 — a catch in the throat",1,"عشق","eshgh","love","عین"],
+["gheyn","غ","غـ","ـغـ","ـغ","gh (gargled g)",1,"غذا","ghazâ","food","غین"],
+["fe","ف","فـ","ـفـ","ـف","f",1,"فارسی","fârsi","Persian","فِ"],
+["qâf","ق","قـ","ـقـ","ـق","gh (same sound as غ)",1,"قند","ghand","sugar cube","قاف"],
+["kâf","ک","کـ","ـکـ","ـک","k",1,"کتاب","ketâb","book","کاف"],
+["gâf","گ","گـ","ـگـ","ـگ","g",1,"گل","gol","flower","گاف"],
+["lâm","ل","لـ","ـلـ","ـل","l",1,"لب","lab","lip","لام"],
+["mim","م","مـ","ـمـ","ـم","m",1,"من","man","I, me","میم"],
+["nun","ن","نـ","ـنـ","ـن","n",1,"نان","nân","bread","نون"],
+["vâv","و","و","ـو","ـو","v — or the vowel u / ow",0,"وقت","vaght","time","واو"],
+["he do-cheshm","ه","هـ","ـهـ","ـه","h — or a final -e",1,"هفت","haft","seven","هِ"],
+["ye","ی","یـ","ـیـ","ـی","y or i",1,"یک","yek","one","یِ"]
+
 ];
 
 /* [mark, name, sound, exFa, exTr, exEn, note] */
@@ -563,7 +586,7 @@ const VOCAB = [
 
 ["یک","yek","one — ۱","numbers"],["دو","do","two — ۲","numbers"],["سه","se","three — ۳","numbers"],
 ["چهار","chahâr","four — ۴","numbers"],["پنج","panj","five — ۵","numbers"],["شش","shesh","six — ۶","numbers"],
-["هفت","haft","seven — ۷","numbers"],["هشت","hasht","eight — ۸","numbers"],["نه","noh","nine — ۹ (spelled like “no”)","numbers"],
+["هفت","haft","seven — ۷","numbers"],["هشت","hasht","eight — ۸","numbers"],["نه","noh","nine — ۹ (spelled like “no”)","numbers","نُه"],
 ["ده","dah","ten — ۱۰","numbers"],["یازده","yâzdah","eleven — ۱۱","numbers"],["دوازده","davâzdah","twelve — ۱۲","numbers"],
 ["بیست","bist","twenty — ۲۰","numbers"],["سی","si","thirty — ۳۰","numbers"],["صد","sad","hundred — ۱۰۰","numbers"],
 ["هزار","hezâr","thousand — ۱۰۰۰","numbers"],["اول","avval","first","numbers"],["آخر","âkhar","last","numbers"],
@@ -768,6 +791,7 @@ const PHRASES = [
 ]]
 ];
 </script>
+<script src="audio.js"></script>
 <script>
 /* ===================== STATE ===================== */
 const KEY = "aleftoye.v1";
@@ -776,7 +800,7 @@ const INTERVALS = [0, 1, 3, 7, 16, 45];         // days until a card in box n co
 const BOXES = INTERVALS.length;
 const today = () => Math.floor(Date.now() / DAY);
 
-const blank = { star: {}, srs: {}, prefs: { dir: "fa-en", mode: "flip", scope: "due", src: ["letters"] } };
+const blank = { star: {}, srs: {}, prefs: { dir: "fa-en", mode: "flip", scope: "due", src: ["letters"], play: "auto" } };
 let S;
 try { S = Object.assign({}, blank, JSON.parse(localStorage.getItem(KEY) || "{}")); }
 catch (e) { S = JSON.parse(JSON.stringify(blank)); }
@@ -790,21 +814,61 @@ const faSpan = t => `<span class="fa">${esc(t)}</span>`;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ===================== SPEECH ===================== */
+const CLIPS = window.PERSIAN_AUDIO || {};
+const hasClip = t => Object.prototype.hasOwnProperty.call(CLIPS, t);
+let slowAudio = false, audioMode = "el", actx = null;
+const elCache = new Map(), bufCache = new Map();
 let faVoice = null;
 function pickVoice() {
   if (!window.speechSynthesis) return;
-  const v = speechSynthesis.getVoices();
-  faVoice = v.find(x => /^fa/i.test(x.lang)) || null;
+  faVoice = speechSynthesis.getVoices().find(v => /^fa/i.test(v.lang)) || null;
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text) {
+
+function speakSynth(text) {                       // last resort: the browser's own voice
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "fa-IR"; if (faVoice) u.voice = faVoice; u.rate = .85;
+  u.lang = "fa-IR"; if (faVoice) u.voice = faVoice; u.rate = slowAudio ? .6 : .85;
   speechSynthesis.speak(u);
 }
-const sayBtn = t => `<button class="iconbtn say" data-say="${esc(t)}" title="Hear it (uses your browser's Persian voice, if it has one)" aria-label="Pronounce">🔊</button>`;
+function bytesOf(b64) {
+  const bin = atob(b64), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function playViaWebAudio(text) {                  // used if data: URIs are blocked
+  if (!window.AudioContext && !window.webkitAudioContext) return speakSynth(text);
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const go = buf => {
+    const src = actx.createBufferSource();
+    src.buffer = buf; src.playbackRate.value = slowAudio ? .7 : 1;
+    src.connect(actx.destination); src.start();
+  };
+  if (bufCache.has(text)) return go(bufCache.get(text));
+  actx.decodeAudioData(bytesOf(CLIPS[text]).buffer,
+    buf => { bufCache.set(text, buf); go(buf); },
+    () => speakSynth(text));
+}
+function speak(text) {
+  if (!hasClip(text)) return speakSynth(text);
+  if (audioMode === "wa") return playViaWebAudio(text);
+  let el = elCache.get(text);
+  if (!el) {
+    el = new Audio("data:audio/mpeg;base64," + CLIPS[text]);
+    el.preload = "auto";
+    el.addEventListener("error", () => { audioMode = "wa"; playViaWebAudio(text); });
+    elCache.set(text, el);
+  }
+  el.pause(); el.currentTime = 0;
+  el.playbackRate = slowAudio ? .65 : 1;
+  el.preservesPitch = el.mozPreservesPitch = el.webkitPreservesPitch = true;
+  const r = el.play();
+  if (r && r.catch) r.catch(() => { audioMode = "wa"; playViaWebAudio(text); });
+}
+const sayBtn = (t, label) => hasClip(t)
+  ? `<button class="iconbtn say" data-say="${esc(t)}" title="Hear it" aria-label="Pronounce${label ? " " + esc(label) : ""}">🔊</button>`
+  : "";
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]");
   if (b) { e.stopPropagation(); speak(b.dataset.say); }
@@ -813,11 +877,11 @@ document.addEventListener("click", e => {
 /* ===================== CARD UNIVERSE ===================== */
 /* every drillable card: {id, src, fa, tr, en, kind} */
 const CARDS = {};
-LETTERS.forEach((l, i) => CARDS["L" + i] = { id: "L" + i, src: "letters", fa: l[1], tr: l[0], en: l[5], kind: "letter" });
-VOCAB.forEach((w, i) => CARDS["V" + i] = { id: "V" + i, src: "vocab", fa: w[0], tr: w[1], en: w[2], kind: w[3] });
-VERBS.forEach((v, i) => CARDS["B" + i] = { id: "B" + i, src: "verbs", fa: v.i, tr: v.it, en: v.e, kind: "verb" });
+LETTERS.forEach((l, i) => CARDS["L" + i] = { id: "L" + i, src: "letters", fa: l[1], tr: l[0], en: l[5], kind: "letter", au: l[10] });
+VOCAB.forEach((w, i) => CARDS["V" + i] = { id: "V" + i, src: "vocab", fa: w[0], tr: w[1], en: w[2], kind: w[3], au: w[4] || w[0] });
+VERBS.forEach((v, i) => CARDS["B" + i] = { id: "B" + i, src: "verbs", fa: v.i, tr: v.it, en: v.e, kind: "verb", au: v.i });
 PHRASES.forEach((g, gi) => g[2].forEach((p, i) => {
-  CARDS["P" + gi + "_" + i] = { id: "P" + gi + "_" + i, src: "phrases", fa: p[0], tr: p[1], en: p[2], kind: g[0].toLowerCase() };
+  CARDS["P" + gi + "_" + i] = { id: "P" + gi + "_" + i, src: "phrases", fa: p[0], tr: p[1], en: p[2], kind: g[0].toLowerCase(), au: p[0] };
 }));
 const idsOf = src => Object.keys(CARDS).filter(k => CARDS[k].src === src);
 const starredOf = src => idsOf(src).filter(k => S.star[k]);
@@ -896,14 +960,14 @@ function renderLetters() {
       <span class="vg">${esc(v[0])}</span>
       <span>
         <span class="tr">${esc(v[2])}</span><br>
-        <span class="en" style="font-size:13px">${esc(v[1])} · ${faSpan(v[3])} <span class="tr">${esc(v[4])}</span> “${esc(v[5])}”</span><br>
+        <span class="en" style="font-size:13px">${esc(v[1])} · ${faSpan(v[3])} <span class="tr">${esc(v[4])}</span> “${esc(v[5])}” ${sayBtn(v[3], v[4])}</span><br>
         <span class="en" style="font-size:12px; color:var(--ink-3)">${esc(v[6])}</span>
       </span>
     </div>`).join("");
   $("#read-list").innerHTML = READING.map(w => `
     <div class="vrow">
       ${faSpan(w[0])}<span class="tr">${esc(w[1])}</span><span class="en">${esc(w[2])}</span>
-      <span class="acts">${sayBtn(w[0])}</span>
+      <span class="acts">${sayBtn(w[0], w[1])}</span>
     </div>`).join("");
 }
 function renderLetterDetail() {
@@ -915,7 +979,7 @@ function renderLetterDetail() {
     <div class="detail-top">
       <span class="detail-glyph">${esc(l[1])}</span>
       <div>
-        <h3>${esc(l[0])}</h3>
+        <h3>${esc(l[0])} <span class="fa" style="font-size:19px; color:var(--ink-2)">${esc(l[10])}</span> ${sayBtn(l[10], l[0])}</h3>
         <div class="tr" style="font-size:15px">sounds like <b>${esc(l[5])}</b></div>
         <div class="en">${l[6] ? "Joins on both sides." : "One of the seven letters that never joins to the left — the word visibly breaks after it."}</div>
       </div>
@@ -963,7 +1027,7 @@ function renderVocab() {
       <span class="en">${esc(w[2])}</span>
       <span class="acts">
         <span class="theme">${esc(w[3])}</span>
-        ${sayBtn(w[0])}
+        ${sayBtn(w[4] || w[0], w[1])}
         <button class="iconbtn" data-star="V${i}" aria-pressed="${!!S.star["V" + i]}" title="Add to drill deck">${S.star["V" + i] ? "★" : "☆"}</button>
       </span>
     </div>`).join("") || `<div class="empty">Nothing matches “${esc(vQuery)}”.</div>`;
@@ -1009,7 +1073,7 @@ function renderConj() {
         <div class="en">${esc(v.e)}</div>
       </div>
       <div style="margin-left:auto" class="tr">
-        present stem ${faSpan(v.p)} <b>${esc(v.pt)}</b> · past stem ${faSpan(v.d)} <b>${esc(v.dt)}</b> ${sayBtn(v.i)}
+        present stem ${faSpan(v.p)} <b>${esc(v.pt)}</b> · past stem ${faSpan(v.d)} <b>${esc(v.dt)}</b> ${sayBtn(v.i, v.it)}
       </div>
     </div>
     <div class="scroll-x"><table>
@@ -1033,7 +1097,7 @@ function renderGrammar() {
       <h4>${esc(g.t)}</h4>
       <p>${esc(g.b)}</p>
       <div class="ex">${g.ex.map(x => `<div class="line">
-        <span>${faSpan(x[0])} <span class="tr">${esc(x[1])}</span></span>
+        <span>${faSpan(x[0])} <span class="tr">${esc(x[1])}</span> ${sayBtn(x[0], x[1])}</span>
         <span class="en">${esc(x[2])}</span></div>`).join("")}</div>
     </div>`).join("");
 }
@@ -1056,7 +1120,7 @@ function renderPhrases() {
         <div class="pcard">
           <div class="toprow">
             ${faSpan(p[0])}
-            <span style="display:flex; gap:2px">${sayBtn(p[0])}
+            <span style="display:flex; gap:2px">${sayBtn(p[0], p[1])}
               <button class="iconbtn" data-star="${id}" aria-pressed="${!!S.star[id]}" title="Add to drill deck">${S.star[id] ? "★" : "☆"}</button></span>
           </div>
           <span class="tr">${esc(p[1])}</span>
@@ -1101,7 +1165,7 @@ function pool() {
 }
 function setPref(key, val) { S.prefs[key] = val; save(); syncPrefChips(); renderSrcChips(); }
 function syncPrefChips() {
-  [["dir-chips", "dir", "dir"], ["mode-chips", "mode", "mode"], ["scope-chips", "scope", "scope"]]
+  [["dir-chips", "dir", "dir"], ["mode-chips", "mode", "mode"], ["scope-chips", "scope", "scope"], ["play-chips", "play", "play"]]
     .forEach(([id, attr, pref]) => $$(`#${id} .chip`).forEach(c =>
       c.setAttribute("aria-pressed", c.dataset[attr] === S.prefs[pref])));
 }
@@ -1111,10 +1175,15 @@ $("#src-chips").addEventListener("click", e => {
   S.prefs.src = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
   save(); renderSrcChips();
 });
-["dir", "mode", "scope"].forEach(pref => $(`#${pref}-chips`).addEventListener("click", e => {
+["dir", "mode", "scope", "play"].forEach(pref => $(`#${pref}-chips`).addEventListener("click", e => {
   const c = e.target.closest(`[data-${pref}]`); if (!c) return;
   setPref(pref, c.dataset[pref]);
 }));
+
+$("#slow-toggle").addEventListener("click", e => {
+  slowAudio = !slowAudio;
+  e.currentTarget.setAttribute("aria-pressed", slowAudio);
+});
 
 let sess = null;
 function startDrill() {
@@ -1134,9 +1203,18 @@ function endDrill() {
   }
 }
 function dirFor(card) {
-  return S.prefs.dir === "mixed" ? (Math.random() < .5 ? "fa-en" : "en-fa") : S.prefs.dir;
+  if (S.prefs.dir === "mixed") return Math.random() < .5 ? "fa-en" : "en-fa";
+  if (S.prefs.dir === "listen" && !hasClip(card.au || card.fa)) return "fa-en";   // no recording, so show it
+  return S.prefs.dir;
+}
+const keyOf = card => card.au || card.fa;
+function autoplay(card) {
+  if (S.prefs.play === "auto" || sess.dir === "listen") speak(keyOf(card));
 }
 function frontOf(card, dir) {
+  if (dir === "listen")
+    return { html: `<button class="bigplay" data-say="${esc(keyOf(card))}"><span class="glyph">🔊</span>play again</button>`,
+             kind: (card.src === "letters" ? "listen · which letter?" : card.kind + " · listen") };
   if (card.src === "letters")
     return dir === "fa-en"
       ? { html: `<div class="prompt-fa">${esc(card.fa)}</div>`, kind: "which letter is this?" }
@@ -1150,13 +1228,14 @@ function backOf(card) {
     <span class="fa">${esc(card.fa)}</span>
     <span class="tr">${esc(card.tr)}</span>
     <span class="en">${esc(card.en)}</span>
-    <span>${sayBtn(card.fa)}</span>
+    <span>${sayBtn(card.au || card.fa, card.tr)}</span>
   </div>`;
 }
 function drawCard() {
   if (!sess) return;
   if (sess.n >= sess.queue.length) return finish();
   const card = CARDS[sess.queue[sess.n]];
+  const n0 = sess.n;
   const dir = sess.dir = dirFor(card);
   const f = frontOf(card, dir);
   sess.shown = false; sess.locked = false;
@@ -1166,6 +1245,8 @@ function drawCard() {
     `<span class="pip ${r && r.box >= i ? "on" : ""}"></span>`).join("") +
     `<span class="tr" style="margin-left:6px; font-size:11px">box ${r ? r.box + 1 : 1}</span>`;
   $("#tally").innerHTML = `<b>${sess.n + 1}</b> / ${sess.queue.length} &nbsp;·&nbsp; right <b>${sess.ok}</b> &nbsp;·&nbsp; missed <b>${sess.miss}</b>`;
+
+  if (dir !== "en-fa") setTimeout(() => { if (sess && sess.n === n0) autoplay(card); }, 120);
 
   if (S.prefs.mode === "mc") {
     $("#grades").hidden = true;
@@ -1187,6 +1268,7 @@ function reveal() {
   sess.shown = true;
   $("#face").innerHTML = sess.front + backOf(card);
   $("#grades").hidden = false;
+  if (sess.dir === "en-fa") autoplay(card);
 }
 function answer(g) {
   if (!sess || sess.locked) return;
@@ -1207,6 +1289,7 @@ function chooseMC(id) {
     else if (b.dataset.opt === id) b.classList.add("wrong");
   });
   $("#face").insertAdjacentHTML("beforeend", backOf(card));
+  if (sess.dir === "en-fa") autoplay(card);
   grade(card.id, right ? 1 : 0);
   if (right) sess.ok++; else { sess.miss++; sess.queue.push(card.id); }
   sess.n++;
@@ -1236,6 +1319,7 @@ $("#face").addEventListener("click", e => {
 $("#grades").addEventListener("click", e => {
   const b = e.target.closest("[data-grade]"); if (b) answer(+b.dataset.grade);
 });
+$("#replay").addEventListener("click", () => { if (sess) speak(keyOf(CARDS[sess.queue[Math.min(sess.n, sess.queue.length - 1)]])); });
 $("#end-drill").addEventListener("click", endDrill);
 $("#start-drill").addEventListener("click", startDrill);
 $("#reset-progress").addEventListener("click", () => {
@@ -1251,6 +1335,11 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
     if (S.prefs.mode === "mc") { if (sess.locked) drawCard(); return; }
     return sess.shown ? answer(1) : reveal();
+  }
+  if (e.key === "p" || e.key === "P") {
+    e.preventDefault();
+    const c = CARDS[sess.queue[Math.min(sess.n, sess.queue.length - 1)]];
+    return speak(keyOf(c));
   }
   if (S.prefs.mode === "flip" && sess.shown && ["1", "2", "3"].includes(e.key)) {
     e.preventDefault(); answer(+e.key - 1);
