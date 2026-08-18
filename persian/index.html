@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alef to Ye</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E9EEF2; --surface:#FFFFFF; --surface-2:#F1F5F8; --surface-3:#E2E9EE;
+  --line:#D2DBE3; --line-strong:#B6C4CF;
+  --ink:#16202B; --ink-2:#4F6070; --ink-3:#78899A;
+  --lapis:#1B3A6B; --fayruz:#0B7F8A; --fayruz-soft:#DCEFF1; --on-accent:#FFFFFF;
+  --saffron:#A9740F; --saffron-soft:#F6EBD5;
+  --pom:#A8303A; --pom-soft:#F7E4E5;
+  --shadow:0 1px 2px rgba(22,32,43,.06), 0 8px 24px -12px rgba(22,32,43,.18);
+  --r:10px; --r-lg:16px;
+  --fa:'Vazirmatn', 'Noto Naskh Arabic', 'Tahoma', serif;
+  --display:'Bricolage Grotesque', 'Helvetica Neue', sans-serif;
+  --body:'IBM Plex Sans', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B131A; --surface:#131E27; --surface-2:#18242F; --surface-3:#1F2E3A;
+    --line:#25353F; --line-strong:#3A4D5A;
+    --ink:#E3EBF1; --ink-2:#9AACBA; --ink-3:#7A8C9A;
+    --lapis:#89AEE4; --fayruz:#3DC7D0; --fayruz-soft:#0E2F34; --on-accent:#04191C;
+    --saffron:#E0A93F; --saffron-soft:#2E2413;
+    --pom:#E58089; --pom-soft:#31171A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B131A; --surface:#131E27; --surface-2:#18242F; --surface-3:#1F2E3A;
+  --line:#25353F; --line-strong:#3A4D5A;
+  --ink:#E3EBF1; --ink-2:#9AACBA; --ink-3:#7A8C9A;
+  --lapis:#89AEE4; --fayruz:#3DC7D0; --fayruz-soft:#0E2F34; --on-accent:#04191C;
+  --saffron:#E0A93F; --saffron-soft:#2E2413;
+  --pom:#E58089; --pom-soft:#31171A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--display); font-weight:700; text-wrap:balance; margin:0; letter-spacing:-.015em}
+h2{font-size:23px}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--fayruz)}
+:focus-visible{outline:2px solid var(--fayruz); outline-offset:2px; border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px 72px}
+.topbar{
+  position:relative; background:var(--surface);
+  border-bottom:1px solid var(--line); overflow:hidden;
+}
+.tilebg{position:absolute; inset:0; width:100%; height:100%; opacity:.32; pointer-events:none;
+  mask-image:linear-gradient(90deg, transparent 0 22%, #000 46%, #000 62%, transparent 78%);}
+.topbar-in{
+  position:relative; max-width:1060px; margin:0 auto; padding:14px 20px;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:baseline; gap:10px; margin-right:auto}
+.brand-fa{font-family:var(--fa); font-size:27px; line-height:1; color:var(--lapis); font-weight:700}
+.brand-name{font-family:var(--display); font-size:19px; font-weight:800; letter-spacing:-.02em}
+.brand-sub{font-family:var(--mono); font-size:11px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.1em}
+.stats{display:flex; gap:8px; flex-wrap:wrap}
+.stat{
+  display:flex; align-items:center; gap:7px; background:var(--surface-2);
+  border:1px solid var(--line); border-radius:999px; padding:5px 12px;
+  font-family:var(--mono); font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+.stat b{color:var(--ink); font-weight:500}
+.stat.hot{background:var(--saffron-soft); border-color:var(--saffron); color:var(--saffron)}
+.stat.hot b{color:var(--saffron)}
+
+.tabs{
+  position:sticky; top:0; z-index:15; display:flex; gap:2px; overflow-x:auto;
+  background:var(--ground); border-bottom:1px solid var(--line);
+  padding:0 20px; margin:0 -20px 26px; scrollbar-width:none;
+  box-shadow:0 10px 14px -14px rgba(0,0,0,.5);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none; background:none; border:0; border-bottom:2px solid transparent;
+  color:var(--ink-2); font-family:var(--body); font-size:14px; font-weight:500;
+  padding:13px 14px; cursor:pointer; white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--fayruz)}
+.tab .tab-fa{font-family:var(--fa); font-size:13px; color:var(--ink-3); margin-left:7px}
+.tab[aria-selected="true"] .tab-fa{color:var(--fayruz)}
+
+.panel[hidden]{display:none}
+.panel-head{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:18px}
+.panel-head p{color:var(--ink-2); max-width:62ch; font-size:14px}
+.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--fayruz); margin-bottom:6px}
+.section{margin-top:34px}
+.section > h3{margin-bottom:12px}
+
+/* ---------- generic bits ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow)}
+.note{
+  background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--fayruz);
+  border-radius:var(--r); padding:13px 16px; color:var(--ink-2); font-size:14px;
+}
+.note b{color:var(--ink)}
+.fa{font-family:var(--fa); direction:rtl; unicode-bidi:isolate; color:var(--ink)}
+.tr{font-family:var(--mono); font-size:13px; color:var(--fayruz)}
+.en{color:var(--ink-2); font-size:14px}
+.btn{
+  appearance:none; font-family:var(--body); font-size:13px; font-weight:500; cursor:pointer;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line-strong);
+  border-radius:8px; padding:8px 14px;
+}
+.btn:hover{border-color:var(--ink-3)}
+.btn-primary{background:var(--fayruz); border-color:var(--fayruz); color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent; border-color:var(--line)}
+.iconbtn{
+  appearance:none; background:transparent; border:1px solid transparent; border-radius:7px;
+  color:var(--ink-3); cursor:pointer; padding:4px 6px; font-size:14px; line-height:1;
+}
+.iconbtn:hover{color:var(--fayruz); border-color:var(--line)}
+.iconbtn[aria-pressed="true"]{color:var(--saffron)}
+.chips{display:flex; gap:7px; flex-wrap:wrap}
+.chip{
+  appearance:none; cursor:pointer; font-family:var(--body); font-size:13px;
+  background:var(--surface); border:1px solid var(--line); color:var(--ink-2);
+  border-radius:999px; padding:5px 13px;
+}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--fayruz-soft); border-color:var(--fayruz); color:var(--fayruz); font-weight:500}
+.kbd{
+  font-family:var(--mono); font-size:11px; background:var(--surface-3); border:1px solid var(--line);
+  border-bottom-width:2px; border-radius:5px; padding:1px 5px; color:var(--ink-2);
+}
+.scroll-x{overflow-x:auto}
+
+/* ---------- alphabet ---------- */
+.grid-letters{display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:8px}
+.lcard{
+  appearance:none; cursor:pointer; text-align:center; font-family:var(--body);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:12px 6px 10px; display:grid; gap:3px; transition:border-color .12s, transform .12s;
+}
+.lcard:hover{border-color:var(--fayruz); transform:translateY(-1px)}
+.lcard[aria-pressed="true"]{border-color:var(--fayruz); background:var(--fayruz-soft)}
+.lcard .glyph{font-family:var(--fa); font-size:36px; line-height:1.15; color:var(--ink)}
+.lcard{min-height:112px; align-content:start}
+.lcard .lname{font-size:11.5px; line-height:1.25; color:var(--ink-2)}
+.lcard .lsound{font-family:var(--mono); font-size:11px; color:var(--fayruz)}
+.lcard .nc{font-family:var(--mono); font-size:9px; color:var(--saffron); letter-spacing:.08em}
+.detail{margin-top:14px; padding:20px; display:grid; gap:18px}
+.detail-top{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.detail-glyph{font-family:var(--fa); font-size:66px; line-height:1; color:var(--lapis)}
+.forms{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.form-cell{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r); padding:12px 8px; text-align:center}
+.form-cell .fg{font-family:var(--fa); font-size:34px; line-height:1.3; display:block}
+.form-cell .fl{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3)}
+.vowel-table{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px}
+.vowel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; display:flex; align-items:center; gap:12px}
+.vowel .vg{font-family:var(--fa); font-size:30px; min-width:44px; text-align:center; color:var(--lapis)}
+
+/* ---------- lists ---------- */
+.toolrow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px}
+.search{
+  flex:1 1 220px; min-width:180px; font-family:var(--body); font-size:14px; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 12px;
+}
+.search::placeholder{color:var(--ink-3)}
+.vlist{display:grid; gap:6px}
+.vrow{
+  display:grid; grid-template-columns:minmax(120px,1.1fr) minmax(90px,1fr) minmax(110px,1.3fr) auto;
+  align-items:center; gap:14px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r); padding:10px 14px;
+}
+.vrow:hover{border-color:var(--line-strong)}
+.vrow .fa{font-size:24px; text-align:right}
+.vrow .theme{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3)}
+.vrow .acts{display:flex; gap:2px; justify-self:end}
+.count{font-family:var(--mono); font-size:12px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+
+/* ---------- verbs ---------- */
+.verbgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:7px}
+.vbtn{
+  appearance:none; cursor:pointer; text-align:left; font-family:var(--body);
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:10px 13px;
+  display:flex; align-items:center; gap:10px; justify-content:space-between;
+}
+.vbtn:hover{border-color:var(--fayruz)}
+.vbtn[aria-pressed="true"]{border-color:var(--fayruz); background:var(--fayruz-soft)}
+.vbtn .fa{font-size:21px}
+.vbtn .meta{display:grid; text-align:right; min-width:0}
+.vbtn .tr{white-space:nowrap}
+.conj-wrap{margin-top:14px; padding:20px; display:grid; gap:14px}
+table{border-collapse:collapse; width:100%; font-size:14px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:middle}
+thead th{
+  font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--ink-3); font-weight:400; border-bottom-color:var(--line-strong);
+}
+tbody tr:last-child td{border-bottom:0}
+td .fa{font-size:22px; display:block}
+td .tr{display:block; font-size:12px}
+.rowlabel{font-family:var(--mono); font-size:11px; color:var(--ink-2); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap}
+.gcards{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px}
+.gcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px 18px; display:grid; gap:9px}
+.gcard h4{font-family:var(--display); font-size:15px; font-weight:700; margin:0}
+.gcard p{font-size:13.5px; color:var(--ink-2)}
+.ex{display:grid; gap:4px; background:var(--surface-2); border-radius:8px; padding:10px 12px}
+.ex .line{display:flex; align-items:baseline; gap:10px; justify-content:space-between}
+.ex .fa{font-size:20px}
+.ex .tr{font-size:12px}
+.ex .en{font-size:12.5px; color:var(--ink-3)}
+
+/* ---------- phrases ---------- */
+.pgroup{margin-bottom:22px}
+.pgroup h3{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
+.pgroup h3 .fa{font-size:17px; color:var(--ink-3)}
+.plist{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px}
+.pcard{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:13px 15px; display:grid; gap:5px}
+.pcard .fa{font-size:23px}
+.pcard .toprow{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.pcard .en{font-size:13.5px}
+.pcard .hint{font-size:12px; color:var(--ink-3); font-style:italic}
+
+/* ---------- drill ---------- */
+.drill-setup{padding:20px; display:grid; gap:18px}
+.field{display:grid; gap:8px}
+.field > label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3)}
+.stage{padding:0; display:grid; gap:0; overflow:hidden}
+.stage-top{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:12px 18px; border-bottom:1px solid var(--line); background:var(--surface-2);
+}
+.pips{display:flex; gap:4px; align-items:center}
+.pip{width:9px; height:9px; border-radius:2px; background:var(--surface-3); border:1px solid var(--line-strong)}
+.pip.on{background:var(--fayruz); border-color:var(--fayruz)}
+.tally{font-family:var(--mono); font-size:12px; color:var(--ink-3); margin-left:auto; font-variant-numeric:tabular-nums}
+.tally b{color:var(--ink-2); font-weight:500}
+.face{min-height:266px; display:grid; place-items:center; gap:14px; padding:38px 20px; text-align:center}
+.prompt-fa{font-family:var(--fa); direction:rtl; font-size:64px; line-height:1.25; color:var(--ink)}
+.prompt-en{font-family:var(--display); font-size:34px; font-weight:700; letter-spacing:-.02em}
+.prompt-kind{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--ink-3)}
+.answer{display:grid; gap:7px; justify-items:center; border-top:1px dashed var(--line); padding-top:16px; width:100%; max-width:560px}
+.answer .fa{font-size:44px}
+.answer .tr{font-size:16px}
+.answer .en{font-size:19px; color:var(--ink)}
+.grade-row{display:flex; gap:8px; padding:14px 18px; border-top:1px solid var(--line); background:var(--surface-2); flex-wrap:wrap}
+.grade-row .btn{flex:1 1 130px; display:flex; justify-content:center; gap:8px; align-items:center}
+.g-again{border-color:var(--pom); color:var(--pom); background:var(--pom-soft)}
+.g-good{border-color:var(--fayruz); color:var(--fayruz); background:var(--fayruz-soft)}
+.g-easy{border-color:var(--line-strong); color:var(--ink-2)}
+.mc{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; width:100%; max-width:620px}
+.mcopt{
+  appearance:none; cursor:pointer; font-family:var(--body); font-size:15px; text-align:center;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r); padding:14px 12px; color:var(--ink);
+}
+.mcopt:hover{border-color:var(--fayruz)}
+.mcopt.right{background:var(--fayruz-soft); border-color:var(--fayruz); color:var(--fayruz); font-weight:600}
+.mcopt.wrong{background:var(--pom-soft); border-color:var(--pom); color:var(--pom)}
+.mcopt .fa{font-size:28px}
+.empty{padding:46px 20px; text-align:center; color:var(--ink-2); display:grid; gap:12px; justify-items:center}
+.bar{height:6px; border-radius:999px; background:var(--surface-3); overflow:hidden; width:100%}
+.bar > span{display:block; height:100%; background:var(--fayruz)}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; color:var(--ink-3)}
+footer{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-3); font-size:12.5px; display:grid; gap:6px}
+
+@media (max-width:720px){
+  .vrow{grid-template-columns:1fr auto; row-gap:4px}
+  .vrow .en{grid-column:1/2}
+  .vrow .theme{display:none}
+  .forms{grid-template-columns:repeat(2,1fr)}
+  .prompt-fa{font-size:48px}
+  .prompt-en{font-size:27px}
+  .detail-glyph{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <svg class="tilebg" aria-hidden="true"><defs>
+    <pattern id="girih" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="translate(6,6)">
+      <rect x="9" y="9" width="26" height="26" fill="none" stroke="var(--line-strong)" stroke-width="1"></rect>
+      <rect x="9" y="9" width="26" height="26" fill="none" stroke="var(--line-strong)" stroke-width="1" transform="rotate(45 22 22)"></rect>
+      <circle cx="22" cy="22" r="1.4" fill="var(--line-strong)"></circle>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#girih)"></rect>
+  </svg>
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-fa">از الف تا ی</span>
+      <span>
+        <span class="brand-name">Alef to Ye</span><br>
+        <span class="brand-sub">Persian from zero</span>
+      </span>
+    </div>
+    <div class="stats">
+      <span class="stat" id="stat-deck" title="Cards you have starred into your drill deck">deck <b>0</b></span>
+      <span class="stat" id="stat-due" title="Cards scheduled for review today">due <b>0</b></span>
+      <span class="stat hot" id="stat-learned" title="Cards you have answered correctly at least three times in a row">learned <b>0</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-alphabet" aria-controls="p-alphabet" aria-selected="true">Alphabet <span class="tab-fa">الفبا</span></button>
+    <button class="tab" role="tab" id="tab-vocab" aria-controls="p-vocab" aria-selected="false">Vocabulary <span class="tab-fa">واژه‌ها</span></button>
+    <button class="tab" role="tab" id="tab-verbs" aria-controls="p-verbs" aria-selected="false">Verbs &amp; Grammar <span class="tab-fa">دستور</span></button>
+    <button class="tab" role="tab" id="tab-phrases" aria-controls="p-phrases" aria-selected="false">Phrases <span class="tab-fa">عبارت‌ها</span></button>
+    <button class="tab" role="tab" id="tab-drill" aria-controls="p-drill" aria-selected="false">Drill <span class="tab-fa">تمرین</span></button>
+  </nav>
+
+  <!-- ============ ALPHABET ============ -->
+  <section class="panel" id="p-alphabet" role="tabpanel" aria-labelledby="tab-alphabet">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Step one</div>
+        <h2>The 32 letters</h2>
+        <p>Persian reads <b>right to left</b>. Letters change shape depending on where they sit in a word — tap any letter for its four forms and a word that uses it. Seven letters (marked <b>no-join</b>) never connect to the letter on their left, which is why words break into visible chunks.</p>
+      </div>
+      <button class="btn btn-primary" id="drill-letters">Drill all letters →</button>
+    </div>
+    <div class="grid-letters" id="letter-grid"></div>
+    <div class="card detail" id="letter-detail" hidden></div>
+
+    <div class="section">
+      <h3>Vowels: the part nobody writes down</h3>
+      <p class="en" style="margin-bottom:12px; max-width:66ch">Persian has three short vowels (<b>a, e, o</b>) that are marks above and below the line — and in real books, newspapers and signs they are simply <b>left out</b>. Long vowels <b>â, u, i</b> are full letters, so they always appear. This is why you learn words as whole shapes rather than spelling them out.</p>
+      <div class="vowel-table" id="vowel-grid"></div>
+    </div>
+
+    <div class="section">
+      <h3>Reading warm-up</h3>
+      <p class="en" style="margin-bottom:12px; max-width:66ch">Sound these out left of the meaning. Every one is built from letters you just met, with no short vowels written — exactly how you will meet them in the wild.</p>
+      <div class="vlist" id="read-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ VOCAB ============ -->
+  <section class="panel" id="p-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">High-frequency first</div>
+        <h2>Core vocabulary</h2>
+        <p>The words that carry ordinary conversation, grouped by theme. Star a word (★) to push it into your drill deck, or star a whole theme at once.</p>
+      </div>
+      <button class="btn btn-primary" id="drill-vocab">Drill starred words →</button>
+    </div>
+    <div class="toolrow">
+      <input class="search" id="vocab-search" type="search" placeholder="Search Persian, transliteration or English…" aria-label="Search vocabulary">
+      <button class="btn btn-ghost" id="star-theme">★ Star everything shown</button>
+      <span class="count" id="vocab-count"></span>
+    </div>
+    <div class="chips" id="theme-chips" style="margin-bottom:14px"></div>
+    <div class="vlist" id="vocab-list"></div>
+  </section>
+
+  <!-- ============ VERBS ============ -->
+  <section class="panel" id="p-verbs" role="tabpanel" aria-labelledby="tab-verbs" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">The engine room</div>
+        <h2>Verbs &amp; grammar</h2>
+        <p>Persian verbs are unusually regular: learn a verb's two stems and the six endings, and every tense falls out. Pick a verb to see it conjugated; the grammar cards below are the rest of what a beginner actually needs.</p>
+      </div>
+      <button class="btn btn-primary" id="drill-verbs">Drill verb meanings →</button>
+    </div>
+    <div class="note" style="margin-bottom:16px">
+      <b>Six endings, once and for all:</b> <span class="tr">-am (I) · -i (you) · -ad (he/she) · -im (we) · -id (you pl./polite) · -and (they)</span>. Present tense = <span class="fa">می‌</span> <span class="tr">mi-</span> + present stem + ending. Past tense = past stem + the same endings (3rd person singular takes nothing).
+    </div>
+    <div class="verbgrid" id="verb-grid"></div>
+    <div class="card conj-wrap" id="conj" hidden></div>
+    <div class="section">
+      <h3>Grammar you can't skip</h3>
+      <div class="gcards" id="grammar-cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ PHRASES ============ -->
+  <section class="panel" id="p-phrases" role="tabpanel" aria-labelledby="tab-phrases" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Say something today</div>
+        <h2>Everyday phrases</h2>
+        <p>Whole units — don't dissect them yet. Where Persian politeness (<span class="fa">تعارف</span> <span class="tr">ta'ârof</span>) is doing something English doesn't, there's a note on what is really being said.</p>
+      </div>
+      <button class="btn btn-primary" id="drill-phrases">Drill starred phrases →</button>
+    </div>
+    <div class="toolrow">
+      <input class="search" id="phrase-search" type="search" placeholder="Search phrases…" aria-label="Search phrases">
+      <button class="btn btn-ghost" id="star-phrases">★ Star everything shown</button>
+      <span class="count" id="phrase-count"></span>
+    </div>
+    <div id="phrase-groups"></div>
+  </section>
+
+  <!-- ============ DRILL ============ -->
+  <section class="panel" id="p-drill" role="tabpanel" aria-labelledby="tab-drill" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Spaced repetition</div>
+        <h2>Drill</h2>
+        <p>Cards you get right move up a box and come back later; cards you miss drop to box one and come back today. Your progress is saved in this browser only — no account, nothing sent anywhere.</p>
+      </div>
+    </div>
+    <div class="card drill-setup" id="drill-setup">
+      <div class="field">
+        <label id="lbl-src">What to include</label>
+        <div class="chips" id="src-chips" role="group" aria-labelledby="lbl-src"></div>
+      </div>
+      <div class="field">
+        <label id="lbl-dir">Which way</label>
+        <div class="chips" id="dir-chips" role="group" aria-labelledby="lbl-dir">
+          <button class="chip" data-dir="fa-en" aria-pressed="true">Persian → English</button>
+          <button class="chip" data-dir="en-fa" aria-pressed="false">English → Persian</button>
+          <button class="chip" data-dir="mixed" aria-pressed="false">Mixed</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="lbl-mode">How to answer</label>
+        <div class="chips" id="mode-chips" role="group" aria-labelledby="lbl-mode">
+          <button class="chip" data-mode="flip" aria-pressed="true">Flashcard (self-graded)</button>
+          <button class="chip" data-mode="mc" aria-pressed="false">Multiple choice</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="lbl-scope">Scheduling</label>
+        <div class="chips" id="scope-chips" role="group" aria-labelledby="lbl-scope">
+          <button class="chip" data-scope="due" aria-pressed="true">Due now only</button>
+          <button class="chip" data-scope="all" aria-pressed="false">Everything, cram mode</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <button class="btn btn-primary" id="start-drill">Start session</button>
+        <span class="count" id="pool-count"></span>
+        <button class="btn btn-ghost" id="reset-progress" style="margin-left:auto">Reset all progress</button>
+      </div>
+      <div class="field">
+        <label>Where your cards sit</label>
+        <div class="bar"><span id="mastery-bar" style="width:0%"></span></div>
+        <div class="legend" id="box-legend"></div>
+      </div>
+    </div>
+
+    <div class="card stage" id="stage" hidden>
+      <div class="stage-top">
+        <span class="prompt-kind" id="card-kind">—</span>
+        <span class="pips" id="card-pips" title="Leitner box: how well you know this card"></span>
+        <span class="tally" id="tally"></span>
+        <button class="btn btn-ghost" id="end-drill">End session <span class="kbd">esc</span></button>
+      </div>
+      <div class="face" id="face" aria-live="polite"></div>
+      <div class="grade-row" id="grades" hidden>
+        <button class="btn g-again" data-grade="0">Again <span class="kbd">1</span></button>
+        <button class="btn g-good" data-grade="1">Got it <span class="kbd">2</span></button>
+        <button class="btn g-easy" data-grade="2">Easy <span class="kbd">3</span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Transliteration uses <b>â</b> for the long open vowel of <span class="fa">آب</span> <span class="tr">âb</span>, <b>kh</b> for <span class="fa">خ</span>, <b>gh</b> for <span class="fa">غ / ق</span>, and <b>'</b> for the catch in <span class="fa">تعارف</span> <span class="tr">ta'ârof</span>. Stress in Persian words normally falls on the last syllable.</div>
+    <div>Spoken Tehrani Persian contracts a lot of what is written here — the Verbs tab has a card on that. Progress lives in this browser's local storage.</div>
+  </footer>
+</div>
+<script>
+/* ===================== DATA ===================== */
+/* letter: [name, isolated, initial, medial, final, sound, joinsLeft, exFa, exTr, exEn] */
+const LETTERS = [
+["alef","ا","ا","ـا","ـا","â (or carries a/e/o)",0,"آب","âb","water"],
+["be","ب","بـ","ـبـ","ـب","b",1,"بابا","bâbâ","dad"],
+["pe","پ","پـ","ـپـ","ـپ","p",1,"پا","pâ","foot"],
+["te","ت","تـ","ـتـ","ـت","t",1,"توت","tut","mulberry"],
+["se","ث","ثـ","ـثـ","ـث","s",1,"ثانیه","sâniye","second"],
+["jim","ج","جـ","ـجـ","ـج","j",1,"جان","jân","soul, dear"],
+["che","چ","چـ","ـچـ","ـچ","ch",1,"چای","chây","tea"],
+["he jimi","ح","حـ","ـحـ","ـح","h",1,"حال","hâl","state, mood"],
+["khe","خ","خـ","ـخـ","ـخ","kh",1,"خوب","khub","good"],
+["dâl","د","د","ـد","ـد","d",0,"دست","dast","hand"],
+["zâl","ذ","ذ","ـذ","ـذ","z",0,"ذرت","zorrat","corn"],
+["re","ر","ر","ـر","ـر","r",0,"روز","ruz","day"],
+["ze","ز","ز","ـز","ـز","z",0,"زن","zan","woman"],
+["zhe","ژ","ژ","ـژ","ـژ","zh (like the s in vision)",0,"ژاله","zhâle","dew"],
+["sin","س","سـ","ـسـ","ـس","s",1,"سلام","salâm","hello"],
+["shin","ش","شـ","ـشـ","ـش","sh",1,"شب","shab","night"],
+["sâd","ص","صـ","ـصـ","ـص","s",1,"صبح","sobh","morning"],
+["zâd","ض","ضـ","ـضـ","ـض","z",1,"مریض","mariz","sick"],
+["tâ","ط","طـ","ـطـ","ـط","t",1,"طلا","talâ","gold"],
+["zâ","ظ","ظـ","ـظـ","ـظ","z",1,"ظهر","zohr","noon"],
+["eyn","ع","عـ","ـعـ","ـع","\u2018 — a catch in the throat",1,"عشق","eshgh","love"],
+["gheyn","غ","غـ","ـغـ","ـغ","gh (gargled g)",1,"غذا","ghazâ","food"],
+["fe","ف","فـ","ـفـ","ـف","f",1,"فارسی","fârsi","Persian"],
+["qâf","ق","قـ","ـقـ","ـق","gh (same sound as غ)",1,"قند","ghand","sugar cube"],
+["kâf","ک","کـ","ـکـ","ـک","k",1,"کتاب","ketâb","book"],
+["gâf","گ","گـ","ـگـ","ـگ","g",1,"گل","gol","flower"],
+["lâm","ل","لـ","ـلـ","ـل","l",1,"لب","lab","lip"],
+["mim","م","مـ","ـمـ","ـم","m",1,"من","man","I, me"],
+["nun","ن","نـ","ـنـ","ـن","n",1,"نان","nân","bread"],
+["vâv","و","و","ـو","ـو","v — or the vowel u / ow",0,"وقت","vaght","time"],
+["he do-cheshm","ه","هـ","ـهـ","ـه","h — or a final -e",1,"هفت","haft","seven"],
+["ye","ی","یـ","ـیـ","ـی","y or i",1,"یک","yek","one"]
+];
+
+/* [mark, name, sound, exFa, exTr, exEn, note] */
+const VOWELS = [
+["◌َ","zebar / fathe","a — as in man",'من',"man","I","Written only in dictionaries and children's books."],
+["◌ِ","zir / kasre","e — as in del",'دل',"del","heart","Also the ezâfe link between two words."],
+["◌ُ","zamme / pish","o — as in gol",'گل',"gol","flower","Never written in ordinary text."],
+["ا / آ","alef","â — long, open",'آب',"âb","water","آ only at the start of a word."],
+["و","vâv","u — long",'دور',"dur","far","The same letter also spells v and ow."],
+["ی","ye","i — long",'شیر',"shir","milk / lion","The same letter also spells y."],
+["ـه","final he","e — at a word's end",'خانه',"khâne","house","Extremely common word ending."],
+["◌ّ","tashdid","doubles the consonant",'معلم',"mo'allem","teacher","Doubling changes the word, so it matters."]
+];
+
+/* reading warm-up: [fa, tr, en] */
+const READING = [
+["نان","nân","bread"],["مرد","mard","man"],["زن","zan","woman"],["دست","dast","hand"],
+["کتاب","ketâb","book"],["مدرسه","madrese","school"],["دوست","dust","friend"],["بزرگ","bozorg","big"],
+["خیابان","khiyâbân","street"],["پنجره","panjere","window"],["گرم","garm","warm"],["سرد","sard","cold"],
+["چشم","cheshm","eye"],["شهر","shahr","city"],["درخت","derakht","tree"],["ستاره","setâre","star"]
+];
+
+/* vocab: [fa, tr, en, theme] */
+const VOCAB = [
+["مادر","mâdar","mother","people"],["پدر","pedar","father","people"],["برادر","barâdar","brother","people"],
+["خواهر","khâhar","sister","people"],["دختر","dokhtar","girl, daughter","people"],["پسر","pesar","boy, son","people"],
+["زن","zan","woman, wife","people"],["مرد","mard","man","people"],["بچه","bacche","child","people"],
+["دوست","dust","friend","people"],["خانواده","khânevâde","family","people"],["همسر","hamsar","spouse","people"],
+["مادربزرگ","mâdarbozorg","grandmother","people"],["پدربزرگ","pedarbozorg","grandfather","people"],
+["معلم","mo'allem","teacher","people"],["دانشجو","dâneshju","university student","people"],["همکار","hamkâr","colleague","people"],
+["مهمان","mehmân","guest","people"],["مردم","mardom","people","people"],
+
+["آب","âb","water","food"],["نان","nân","bread","food"],["برنج","berenj","rice","food"],
+["گوشت","gusht","meat","food"],["مرغ","morgh","chicken","food"],["ماهی","mâhi","fish","food"],
+["سبزی","sabzi","herbs, greens","food"],["میوه","mive","fruit","food"],["سیب","sib","apple","food"],
+["پرتقال","porteghâl","orange","food"],["انگور","angur","grapes","food"],["هندوانه","hendevâne","watermelon","food"],
+["چای","chây","tea","food"],["قهوه","ghahve","coffee","food"],["شیر","shir","milk","food"],
+["پنیر","panir","cheese","food"],["تخم‌مرغ","tokhm-e morgh","egg","food"],["نمک","namak","salt","food"],
+["شکر","shekar","sugar","food"],["غذا","ghazâ","food","food"],["صبحانه","sobhâne","breakfast","food"],
+["ناهار","nâhâr","lunch","food"],["شام","shâm","dinner","food"],["رستوران","restorân","restaurant","food"],
+["خوشمزه","khoshmaze","delicious","food"],
+
+["امروز","emruz","today","time"],["فردا","fardâ","tomorrow","time"],["دیروز","diruz","yesterday","time"],
+["صبح","sobh","morning","time"],["بعدازظهر","ba'd az zohr","afternoon","time"],["شب","shab","night","time"],
+["هفته","hafte","week","time"],["ماه","mâh","month, moon","time"],["سال","sâl","year","time"],
+["ساعت","sâ'at","hour, clock","time"],["دقیقه","daghighe","minute","time"],["الان","alân","now","time"],
+["همیشه","hamishe","always","time"],["هیچ‌وقت","hich vaght","never","time"],["وقت","vaght","time","time"],
+["شنبه","shanbe","Saturday","time"],["یکشنبه","yekshanbe","Sunday","time"],["دوشنبه","doshanbe","Monday","time"],
+["سه‌شنبه","seshanbe","Tuesday","time"],["چهارشنبه","chahârshanbe","Wednesday","time"],
+["پنجشنبه","panjshanbe","Thursday","time"],["جمعه","jom'e","Friday","time"],
+
+["یک","yek","one — ۱","numbers"],["دو","do","two — ۲","numbers"],["سه","se","three — ۳","numbers"],
+["چهار","chahâr","four — ۴","numbers"],["پنج","panj","five — ۵","numbers"],["شش","shesh","six — ۶","numbers"],
+["هفت","haft","seven — ۷","numbers"],["هشت","hasht","eight — ۸","numbers"],["نه","noh","nine — ۹ (spelled like “no”)","numbers"],
+["ده","dah","ten — ۱۰","numbers"],["یازده","yâzdah","eleven — ۱۱","numbers"],["دوازده","davâzdah","twelve — ۱۲","numbers"],
+["بیست","bist","twenty — ۲۰","numbers"],["سی","si","thirty — ۳۰","numbers"],["صد","sad","hundred — ۱۰۰","numbers"],
+["هزار","hezâr","thousand — ۱۰۰۰","numbers"],["اول","avval","first","numbers"],["آخر","âkhar","last","numbers"],
+
+["خانه","khâne","house, home","places"],["شهر","shahr","city","places"],["کشور","keshvar","country","places"],
+["خیابان","khiyâbân","street","places"],["مدرسه","madrese","school","places"],["دانشگاه","dâneshgâh","university","places"],
+["بیمارستان","bimârestân","hospital","places"],["فروشگاه","forushgâh","store","places"],["بازار","bâzâr","bazaar, market","places"],
+["کتابخانه","ketâbkhâne","library","places"],["فرودگاه","forudgâh","airport","places"],["ایستگاه","istgâh","station","places"],
+["اتاق","otâgh","room","places"],["دستشویی","dastshuyi","restroom","places"],["پارک","pârk","park","places"],
+["راه","râh","road, way","places"],["مغازه","maghâze","shop","places"],
+
+["کتاب","ketâb","book","things"],["میز","miz","table","things"],["صندلی","sandali","chair","things"],
+["در","dar","door","things"],["پنجره","panjere","window","things"],["ماشین","mâshin","car","things"],
+["تلفن","telefon","telephone","things"],["پول","pul","money","things"],["کلید","kelid","key","things"],
+["لباس","lebâs","clothes","things"],["کیف","kif","bag","things"],["قلم","ghalam","pen","things"],
+["کاغذ","kâghaz","paper","things"],["چراغ","cherâgh","lamp, light","things"],["آینه","âyene","mirror","things"],
+
+["بزرگ","bozorg","big","adjectives"],["کوچک","kuchak","small","adjectives"],["خوب","khub","good","adjectives"],
+["بد","bad","bad","adjectives"],["جدید","jadid","new","adjectives"],["قدیمی","ghadimi","old (things)","adjectives"],
+["پیر","pir","old (people)","adjectives"],["جوان","javân","young","adjectives"],["گرم","garm","warm, hot","adjectives"],
+["سرد","sard","cold","adjectives"],["زیاد","ziyâd","a lot, much","adjectives"],["کم","kam","few, little","adjectives"],
+["آسان","âsân","easy","adjectives"],["سخت","sakht","hard, difficult","adjectives"],["قشنگ","ghashang","pretty","adjectives"],
+["زیبا","zibâ","beautiful","adjectives"],["خسته","khaste","tired","adjectives"],["گران","gerân","expensive","adjectives"],
+["ارزان","arzân","cheap","adjectives"],["دور","dur","far","adjectives"],["نزدیک","nazdik","near","adjectives"],
+["راست","râst","right; true","adjectives"],["چپ","chap","left","adjectives"],["خوشحال","khoshhâl","happy","adjectives"],
+["ناراحت","nârâhat","upset","adjectives"],
+
+["قرمز","ghermez","red","colors"],["آبی","âbi","blue","colors"],["زرد","zard","yellow","colors"],
+["سبز","sabz","green","colors"],["سیاه","siyâh","black","colors"],["سفید","sefid","white","colors"],
+["نارنجی","nâranji","orange","colors"],["بنفش","banafsh","purple","colors"],["قهوه‌ای","ghahve'i","brown","colors"],
+["خاکستری","khâkestari","gray","colors"],["صورتی","surati","pink","colors"],
+
+["چی","chi","what","questions"],["کی","ki","who","questions"],["کجا","kojâ","where","questions"],
+["کِی","key","when","questions"],["چرا","cherâ","why","questions"],["چطور","chetor","how","questions"],
+["چند","chand","how many","questions"],["چقدر","cheghadr","how much","questions"],["کدام","kodâm","which","questions"],
+["بله","bale","yes","questions"],["نه","na","no (spelled like “nine”)","questions"],["شاید","shâyad","maybe","questions"],
+["حتماً","hatman","definitely","questions"],["البته","albatte","of course","questions"]
+];
+</script>
+<script>
+/* verbs: i=infinitive, it=translit, e=English, p/pt=present stem, d/dt=past stem
+   nm=no mi- prefix, g=needs y-glide, ss=[subjStemFa, subjStemTr, glide],
+   pf/pft=fixed first word of a compound verb, po/no=explicit present / negative-present forms */
+const VERBS = [
+{i:"بودن",it:"budan",e:"to be",p:"هست",pt:"hast",d:"بود",dt:"bud",nm:1,ss:["باش","bâsh",0],
+ po:[["هستم","hastam"],["هستی","hasti"],["است","ast"],["هستیم","hastim"],["هستید","hastid"],["هستند","hastand"]],
+ no:[["نیستم","nistam"],["نیستی","nisti"],["نیست","nist"],["نیستیم","nistim"],["نیستید","nistid"],["نیستند","nistand"]]},
+{i:"داشتن",it:"dâshtan",e:"to have",p:"دار",pt:"dâr",d:"داشت",dt:"dâsht",nm:1,ss:["داشته باش","dâshte bâsh",0]},
+{i:"رفتن",it:"raftan",e:"to go",p:"رو",pt:"rav",d:"رفت",dt:"raft"},
+{i:"آمدن",it:"âmadan",e:"to come",p:"آ",pt:"â",d:"آمد",dt:"âmad",g:1,ss:["بیا","biâ",1]},
+{i:"شدن",it:"shodan",e:"to become",p:"شو",pt:"shav",d:"شد",dt:"shod"},
+{i:"کردن",it:"kardan",e:"to do, to make",p:"کن",pt:"kon",d:"کرد",dt:"kard"},
+{i:"گفتن",it:"goftan",e:"to say, to tell",p:"گو",pt:"gu",d:"گفت",dt:"goft",g:1},
+{i:"خوردن",it:"khordan",e:"to eat",p:"خور",pt:"khor",d:"خورد",dt:"khord",ss:["بخور","bokhor",0]},
+{i:"نوشیدن",it:"nushidan",e:"to drink",p:"نوش",pt:"nush",d:"نوشید",dt:"nushid"},
+{i:"دیدن",it:"didan",e:"to see",p:"بین",pt:"bin",d:"دید",dt:"did"},
+{i:"خواستن",it:"khâstan",e:"to want",p:"خواه",pt:"khâh",d:"خواست",dt:"khâst"},
+{i:"توانستن",it:"tavânestan",e:"to be able, can",p:"توان",pt:"tavân",d:"توانست",dt:"tavânest"},
+{i:"دانستن",it:"dânestan",e:"to know (a fact)",p:"دان",pt:"dân",d:"دانست",dt:"dânest"},
+{i:"شناختن",it:"shenâkhtan",e:"to know (a person)",p:"شناس",pt:"shenâs",d:"شناخت",dt:"shenâkht"},
+{i:"گرفتن",it:"gereftan",e:"to take, to get",p:"گیر",pt:"gir",d:"گرفت",dt:"gereft"},
+{i:"دادن",it:"dâdan",e:"to give",p:"ده",pt:"deh",d:"داد",dt:"dâd"},
+{i:"خریدن",it:"kharidan",e:"to buy",p:"خر",pt:"khar",d:"خرید",dt:"kharid"},
+{i:"فروختن",it:"forukhtan",e:"to sell",p:"فروش",pt:"forush",d:"فروخت",dt:"forukht"},
+{i:"خواندن",it:"khândan",e:"to read, to sing",p:"خوان",pt:"khân",d:"خواند",dt:"khând"},
+{i:"نوشتن",it:"neveshtan",e:"to write",p:"نویس",pt:"nevis",d:"نوشت",dt:"nevesht"},
+{i:"نشستن",it:"neshastan",e:"to sit",p:"نشین",pt:"neshin",d:"نشست",dt:"neshast"},
+{i:"ایستادن",it:"istâdan",e:"to stand",p:"ایست",pt:"ist",d:"ایستاد",dt:"istâd",ss:["بایست","bâyist",0]},
+{i:"خوابیدن",it:"khâbidan",e:"to sleep",p:"خواب",pt:"khâb",d:"خوابید",dt:"khâbid"},
+{i:"آوردن",it:"âvardan",e:"to bring",p:"آور",pt:"âvar",d:"آورد",dt:"âvard",ss:["بیاور","biâvar",0]},
+{i:"بردن",it:"bordan",e:"to carry, to take away",p:"بر",pt:"bar",d:"برد",dt:"bord"},
+{i:"زدن",it:"zadan",e:"to hit, to strike",p:"زن",pt:"zan",d:"زد",dt:"zad"},
+{i:"ماندن",it:"mândan",e:"to stay, to remain",p:"مان",pt:"mân",d:"ماند",dt:"mând"},
+{i:"فهمیدن",it:"fahmidan",e:"to understand",p:"فهم",pt:"fahm",d:"فهمید",dt:"fahmid"},
+{i:"پرسیدن",it:"porsidan",e:"to ask",p:"پرس",pt:"pors",d:"پرسید",dt:"porsid"},
+{i:"گذاشتن",it:"gozâshtan",e:"to put, to place",p:"گذار",pt:"gozâr",d:"گذاشت",dt:"gozâsht"},
+{i:"کار کردن",it:"kâr kardan",e:"to work",p:"کن",pt:"kon",d:"کرد",dt:"kard",pf:"کار",pft:"kâr"},
+{i:"صحبت کردن",it:"sohbat kardan",e:"to speak, to talk",p:"کن",pt:"kon",d:"کرد",dt:"kard",pf:"صحبت",pft:"sohbat"},
+{i:"فکر کردن",it:"fekr kardan",e:"to think",p:"کن",pt:"kon",d:"کرد",dt:"kard",pf:"فکر",pft:"fekr"},
+{i:"زندگی کردن",it:"zendegi kardan",e:"to live",p:"کن",pt:"kon",d:"کرد",dt:"kard",pf:"زندگی",pft:"zendegi"},
+{i:"یاد گرفتن",it:"yâd gereftan",e:"to learn",p:"گیر",pt:"gir",d:"گرفت",dt:"gereft",pf:"یاد",pft:"yâd"},
+{i:"دوست داشتن",it:"dust dâshtan",e:"to like, to love",p:"دار",pt:"dâr",d:"داشت",dt:"dâsht",nm:1,pf:"دوست",pft:"dust",ss:["داشته باش","dâshte bâsh",0]}
+];
+
+/* grammar cards: {t:title, b:body, ex:[[fa,tr,en]...]} */
+const GRAMMAR = [
+{t:"Word order puts the verb last",
+ b:"Persian is subject–object–verb. The verb is almost always the final word of the sentence, so listen to the end before you decide what happened.",
+ ex:[["من کتاب می‌خوانم","man ketâb mikhânam","I read a book"],["او فارسی یاد می‌گیرد","u fârsi yâd migirad","She/he is learning Persian"]]},
+{t:"Pronouns — and no he/she split",
+ b:"او covers he and she alike; there is no grammatical gender anywhere in the language. شما is both plural 'you' and the polite singular — use it with anyone you don't know well.",
+ ex:[["من / تو / او","man / to / u","I / you / he-she"],["ما / شما / آنها","mâ / shomâ / ânhâ","we / you (pl., polite) / they"]]},
+{t:"Possession sticks to the noun",
+ b:"Instead of a separate word for 'my', Persian glues an ending on: ‑am, ‑at, ‑ash, ‑emân, ‑etân, ‑eshân. The long way (کتابِ من) is equally correct and a bit more emphatic.",
+ ex:[["کتابم","ketâbam","my book"],["اسمش","esmash","his/her name"],["خانه‌مان","khâne-mân","our house"]]},
+{t:"'To be' is usually just an ending",
+ b:"The present of بودن attaches to the previous word: ‑am, ‑i, ‑ast, ‑im, ‑id, ‑and. The standalone forms هستم / هست carry more weight and are used for 'exists' or for emphasis.",
+ ex:[["خسته‌ام","khaste'am","I'm tired"],["ایرانی است","irâni ast","she/he is Iranian"],["اینجا هستم","injâ hastam","I am here"]]},
+{t:"The ezâfe: the ‑e that links words",
+ b:"An unwritten ‑e joins a noun to whatever describes or owns it. You will almost never see it on the page — you hear it, and you must say it.",
+ ex:[["کتابِ من","ketâb-e man","my book (book of me)"],["درِ خانه","dar-e khâne","the door of the house"],["مردِ بزرگ","mard-e bozorg","the big man"]]},
+{t:"را marks a definite object",
+ b:"When the direct object is a specific, known thing, tag it with را (spoken: ‑o / ro). Leave it off and the object becomes general — 'a book', 'books in general'.",
+ ex:[["کتاب را خواندم","ketâb râ khândam","I read the book"],["کتاب خواندم","ketâb khândam","I did some reading"]]},
+{t:"Plurals: ‑hâ for everything",
+ b:"‑ها works on any noun and is the safe default. ‑ان is more formal and mostly for people and animals. After a number, the noun stays singular.",
+ ex:[["کتاب‌ها","ketâbhâ","books"],["دوستان","dustân","friends (formal)"],["سه کتاب","se ketâb","three books"]]},
+{t:"Negation is one syllable",
+ b:"Put نـ on the front. With the present tense the می‌ shrinks it to نمی‌ (nemi‑), and with 'have' and 'be' you get the special forms ندارم and نیستم.",
+ ex:[["نمی‌روم","nemiravam","I'm not going"],["نرفتم","naraftam","I didn't go"],["ندارم","nadâram","I don't have"]]},
+{t:"Adjectives come after the noun",
+ b:"Noun first, then the adjective, linked by the ezâfe ‑e. Comparatives take ‑تر and go after the noun; superlatives take ‑ترین and jump in front of it.",
+ ex:[["ماشینِ سیاه","mâshin-e siyâh","the black car"],["بزرگ‌تر از","bozorgtar az","bigger than"],["بهترین کتاب","behtarin ketâb","the best book"]]},
+{t:"No 'a' or 'the'",
+ b:"Persian has no articles. A bare noun can be either; add یک in front, or an unstressed ‑ی on the end, when you specifically mean 'a'.",
+ ex:[["کتاب","ketâb","a book / the book"],["یک کتاب","yek ketâb","one book, a book"],["کتابی","ketâbi","a certain book"]]},
+{t:"Asking questions",
+ b:"Yes/no questions need nothing but a rise in your voice — or an optional آیا at the front. Question words stay exactly where the answer would go, they don't move to the front.",
+ ex:[["فارسی بلدی؟","fârsi baladi?","Do you know Persian?"],["کجا می‌روی؟","kojâ miravi?","Where are you going?"],["این چیست؟","in chist?","What is this?"]]},
+{t:"Commands",
+ b:"Take the present stem and put بـ (be‑, or bo‑ before an o/u sound) in front. Add ‑ید for plural or polite. Negative commands swap in نـ.",
+ ex:[["برو / بروید","boro / beravid","go!"],["بیا / بیایید","biâ / biâyid","come!"],["نگاه کن","negâh kon","look!"],["نرو","naro","don't go"]]},
+{t:"What people actually say",
+ b:"Written and spoken Persian differ enough to feel like two dialects. Tehrani speech clips long vowels and endings — expect it from the first conversation, and don't panic when the textbook form never turns up.",
+ ex:[["می‌روم → میرم","miravam → miram","I go"],["است → ـه","ast → ‑e","is"],["خانه → خونه","khâne → khune","house"],["آنها → اونا","ânhâ → unâ","they"]]},
+{t:"Two stems run the whole system",
+ b:"Every Persian verb has a present stem and a past stem. The past stem is the infinitive minus ‑ن, so it's free. The present stem is the only thing worth memorising per verb.",
+ ex:[["رفتن → رفت / رو","raftan → raft / rav","to go"],["دیدن → دید / بین","didan → did / bin","to see"],["گفتن → گفت / گو","goftan → goft / gu","to say"]]}
+];
+
+/* phrases: [fa, tr, en, note?] grouped */
+const PHRASES = [
+["Greetings","سلام و احوال‌پرسی",[
+["سلام","salâm","Hello","Works any hour, with anyone."],
+["سلام علیکم","salâm aleykom","Hello (formal, religious tone)"],
+["صبح بخیر","sobh bekheyr","Good morning"],
+["شب بخیر","shab bekheyr","Good night"],
+["حال شما چطور است؟","hâl-e shomâ chetor ast?","How are you? (formal)","Spoken: حالتون چطوره؟ hâletun chetore?"],
+["چطوری؟","chetori?","How are you? (to a friend)"],
+["خوبم، ممنون","khubam, mamnun","I'm fine, thanks"],
+["خدا حافظ","khodâ hâfez","Goodbye","Literally 'God be your keeper'."],
+["فعلاً","fe'lan","See you / for now"],
+["به سلامت","be salâmat","Go safely","Said to the person leaving."]
+]],
+["Courtesy","تعارف و ادب",[
+["ممنون","mamnun","Thank you"],
+["مرسی","mersi","Thanks","Borrowed from French, very common."],
+["خیلی ممنون","kheyli mamnun","Thanks a lot"],
+["متشکرم","motashakkeram","Thank you (formal)"],
+["خواهش می‌کنم","khâhesh mikonam","You're welcome / please do"],
+["لطفاً","lotfan","Please"],
+["ببخشید","bebakhshid","Excuse me / sorry","Also how you get someone's attention."],
+["معذرت می‌خواهم","ma'zerat mikhâham","I apologise"],
+["اشکالی ندارد","eshkâli nadârad","No problem"],
+["خسته نباشید","khaste nabâshid","'May you not be tired'","Said to anyone working — there is no English equivalent."]
+]],
+["Introductions","معرفی",[
+["اسم من ... است","esm-e man ... ast","My name is ...","Spoken: اسم من ... ه esm-e man ...e"],
+["اسم شما چیست؟","esm-e shomâ chist?","What is your name?","Spoken: اسمتون چیه؟ esmetun chiye?"],
+["از آشنایی شما خوشوقتم","az âshnâyi-ye shomâ khoshvaghtam","Pleased to meet you"],
+["من آمریکایی هستم","man âmrikâyi hastam","I am American"],
+["اهل کجا هستید؟","ahl-e kojâ hastid?","Where are you from?"],
+["چند سال دارید؟","chand sâl dârid?","How old are you?","Literally 'how many years do you have'."],
+["دانشجو هستم","dâneshju hastam","I'm a university student"]
+]],
+["Getting by","کمک گرفتن",[
+["فارسی بلد نیستم","fârsi balad nistam","I don't speak Persian"],
+["یک کم فارسی بلدم","yek kam fârsi baladam","I speak a little Persian"],
+["انگلیسی صحبت می‌کنید؟","engelisi sohbat mikonid?","Do you speak English?"],
+["نمی‌فهمم","nemifahmam","I don't understand"],
+["لطفاً آهسته صحبت کنید","lotfan âheste sohbat konid","Please speak slowly"],
+["دوباره بگویید","dobâre beguid","Say that again"],
+["این چیست؟","in chist?","What is this?","Spoken: این چیه؟ in chiye?"],
+["به فارسی چه می‌شود؟","be fârsi che mishavad?","How do you say it in Persian?"],
+["کمک!","komak!","Help!"],
+["گم شده‌ام","gom shode'am","I'm lost"]
+]],
+["Out and about","بیرون",[
+["دستشویی کجاست؟","dastshuyi kojâst?","Where is the restroom?"],
+["چقدر است؟","cheghadr ast?","How much is it?","Spoken: چنده؟ chande?"],
+["خیلی گران است","kheyli gerân ast","That's very expensive"],
+["این را می‌خواهم","in râ mikhâham","I want this one"],
+["یک چای لطفاً","yek chây lotfan","One tea, please"],
+["حساب لطفاً","hesâb lotfan","The bill, please"],
+["ایستگاه کجاست؟","istgâh kojâst?","Where is the station?"],
+["مستقیم بروید","mostaghim beravid","Go straight ahead"],
+["دست راست / دست چپ","dast-e râst / dast-e chap","On the right / on the left"],
+["ساعت چند است؟","sâ'at chand ast?","What time is it?"]
+]],
+["Table and celebration","سر سفره و جشن",[
+["نوش جان","nush-e jân","Enjoy your meal"],
+["خیلی خوشمزه است","kheyli khoshmaze ast","It's delicious"],
+["سیر شدم","sir shodam","I'm full"],
+["به سلامتی","be salâmati","Cheers / to your health"],
+["تعارف نکنید","ta'ârof nakonid","Don't stand on ceremony — help yourself","The counter-move to Persian politeness rituals."],
+["قابلی ندارد","ghâbeli nadârad","'It's nothing' — please, no charge","Ritual refusal of payment. Insist politely; they usually do accept."],
+["قربان شما","ghorbân-e shomâ","'I am your sacrifice' — much obliged","Pure تعارف. Warm, not literal."],
+["تولدت مبارک","tavallodet mobârak","Happy birthday"],
+["عید مبارک","eyd mobârak","Happy holidays"],
+["مبارک باشد","mobârak bâshad","Congratulations"],
+["انشاءالله","enshâ'allâh","God willing / hopefully"]
+]]
+];
+</script>
+<script>
+/* ===================== STATE ===================== */
+const KEY = "aleftoye.v1";
+const DAY = 86400000;
+const INTERVALS = [0, 1, 3, 7, 16, 45];         // days until a card in box n comes back
+const BOXES = INTERVALS.length;
+const today = () => Math.floor(Date.now() / DAY);
+
+const blank = { star: {}, srs: {}, prefs: { dir: "fa-en", mode: "flip", scope: "due", src: ["letters"] } };
+let S;
+try { S = Object.assign({}, blank, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+catch (e) { S = JSON.parse(JSON.stringify(blank)); }
+S.prefs = Object.assign({}, blank.prefs, S.prefs || {});
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const faSpan = t => `<span class="fa">${esc(t)}</span>`;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ===================== SPEECH ===================== */
+let faVoice = null;
+function pickVoice() {
+  if (!window.speechSynthesis) return;
+  const v = speechSynthesis.getVoices();
+  faVoice = v.find(x => /^fa/i.test(x.lang)) || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "fa-IR"; if (faVoice) u.voice = faVoice; u.rate = .85;
+  speechSynthesis.speak(u);
+}
+const sayBtn = t => `<button class="iconbtn say" data-say="${esc(t)}" title="Hear it (uses your browser's Persian voice, if it has one)" aria-label="Pronounce">🔊</button>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (b) { e.stopPropagation(); speak(b.dataset.say); }
+});
+
+/* ===================== CARD UNIVERSE ===================== */
+/* every drillable card: {id, src, fa, tr, en, kind} */
+const CARDS = {};
+LETTERS.forEach((l, i) => CARDS["L" + i] = { id: "L" + i, src: "letters", fa: l[1], tr: l[0], en: l[5], kind: "letter" });
+VOCAB.forEach((w, i) => CARDS["V" + i] = { id: "V" + i, src: "vocab", fa: w[0], tr: w[1], en: w[2], kind: w[3] });
+VERBS.forEach((v, i) => CARDS["B" + i] = { id: "B" + i, src: "verbs", fa: v.i, tr: v.it, en: v.e, kind: "verb" });
+PHRASES.forEach((g, gi) => g[2].forEach((p, i) => {
+  CARDS["P" + gi + "_" + i] = { id: "P" + gi + "_" + i, src: "phrases", fa: p[0], tr: p[1], en: p[2], kind: g[0].toLowerCase() };
+}));
+const idsOf = src => Object.keys(CARDS).filter(k => CARDS[k].src === src);
+const starredOf = src => idsOf(src).filter(k => S.star[k]);
+
+/* ===================== SRS ===================== */
+const rec = id => S.srs[id] || null;
+const isDue = id => { const r = rec(id); return !r || r.due <= today(); };
+function grade(id, g) {                                   // 0 again, 1 good, 2 easy
+  const r = rec(id) || { box: 0, due: today(), seen: 0, ok: 0 };
+  r.box = g === 0 ? 0 : Math.min(BOXES - 1, r.box + g);
+  r.seen++; if (g > 0) r.ok++;
+  r.due = today() + INTERVALS[r.box];
+  S.srs[id] = r; save(); refreshStats();
+}
+function refreshStats() {
+  const all = Object.keys(CARDS);
+  const starred = all.filter(k => S.star[k]).length;
+  const seen = Object.keys(S.srs);
+  const due = seen.filter(k => CARDS[k] && rec(k).due <= today()).length;
+  const learned = seen.filter(k => rec(k).box >= 3).length;
+  $("#stat-deck").innerHTML = `starred <b>${starred}</b>`;
+  $("#stat-due").innerHTML = `due <b>${due}</b>`;
+  $("#stat-learned").innerHTML = `learned <b>${learned}</b>`;
+  const counts = Array(BOXES).fill(0);
+  seen.forEach(k => { if (CARDS[k]) counts[rec(k).box]++; });
+  const total = seen.filter(k => CARDS[k]).length;
+  $("#mastery-bar").style.width = total ? Math.round(100 * learned / all.length) + "%" : "0%";
+  $("#box-legend").innerHTML = counts.map((c, i) =>
+    `<span>box ${i + 1} · <b style="color:var(--ink-2)">${c}</b> · ${INTERVALS[i] ? "+" + INTERVALS[i] + "d" : "today"}</span>`).join("") +
+    `<span>untouched · <b style="color:var(--ink-2)">${all.length - total}</b></span>`;
+  renderSrcChips();
+}
+
+/* ===================== CONJUGATION ===================== */
+const ENDF = ["م", "ی", "د", "یم", "ید", "ند"];
+const ENDT = ["am", "i", "ad", "im", "id", "and"];
+const PENDF = ["م", "ی", "", "یم", "ید", "ند"];
+const PENDT = ["am", "i", "", "im", "id", "and"];
+const PERSONS = [["من", "man", "I"], ["تو", "to", "you"], ["او", "u", "he / she"],
+                 ["ما", "mâ", "we"], ["شما", "shomâ", "you (pl.)"], ["آنها", "ânhâ", "they"]];
+const join = (v, fa, tr) => v.pf ? [v.pf + " " + fa, v.pft + " " + tr] : [fa, tr];
+
+function conjugate(v) {
+  const gF = v.g ? "ی" : "", gT = v.g ? "y" : "";
+  const rows = PERSONS.map((_, i) => {
+    let pres, neg;
+    if (v.po) pres = join(v, v.po[i][0], v.po[i][1]);
+    else if (v.nm) pres = join(v, v.p + ENDF[i], v.pt + ENDT[i]);
+    else pres = join(v, "می‌" + v.p + gF + ENDF[i], "mi" + v.pt + gT + ENDT[i]);
+
+    if (v.no) neg = join(v, v.no[i][0], v.no[i][1]);
+    else if (v.nm) neg = join(v, "ن" + v.p + ENDF[i], "na" + v.pt + ENDT[i]);
+    else neg = join(v, "نمی‌" + v.p + gF + ENDF[i], "nemi" + v.pt + gT + ENDT[i]);
+
+    const past = join(v, v.d + PENDF[i], v.dt + PENDT[i]);
+    const ss = v.ss || ["ب" + v.p, "be" + v.pt, v.g ? 1 : 0];
+    const sg = ss[2] ? ["ی", "y"] : ["", ""];
+    const subj = join(v, ss[0] + sg[0] + ENDF[i], ss[1] + sg[1] + ENDT[i]);
+    return { pres, neg, past, subj };
+  });
+  return rows;
+}
+
+/* ===================== RENDER: ALPHABET ===================== */
+let selLetter = null;
+function renderLetters() {
+  $("#letter-grid").innerHTML = LETTERS.map((l, i) => `
+    <button class="lcard" data-letter="${i}" aria-pressed="${selLetter === i}">
+      <span class="glyph">${esc(l[1])}</span>
+      <span class="lname">${esc(l[0])}</span>
+      <span class="lsound">${esc(l[5].split(/[ ,\u2014]/)[0])}</span>
+      ${l[6] ? "" : '<span class="nc">no-join</span>'}
+    </button>`).join("");
+  $("#vowel-grid").innerHTML = VOWELS.map(v => `
+    <div class="vowel">
+      <span class="vg">${esc(v[0])}</span>
+      <span>
+        <span class="tr">${esc(v[2])}</span><br>
+        <span class="en" style="font-size:13px">${esc(v[1])} · ${faSpan(v[3])} <span class="tr">${esc(v[4])}</span> “${esc(v[5])}”</span><br>
+        <span class="en" style="font-size:12px; color:var(--ink-3)">${esc(v[6])}</span>
+      </span>
+    </div>`).join("");
+  $("#read-list").innerHTML = READING.map(w => `
+    <div class="vrow">
+      ${faSpan(w[0])}<span class="tr">${esc(w[1])}</span><span class="en">${esc(w[2])}</span>
+      <span class="acts">${sayBtn(w[0])}</span>
+    </div>`).join("");
+}
+function renderLetterDetail() {
+  const box = $("#letter-detail");
+  if (selLetter === null) { box.hidden = true; return; }
+  const l = LETTERS[selLetter];
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="detail-top">
+      <span class="detail-glyph">${esc(l[1])}</span>
+      <div>
+        <h3>${esc(l[0])}</h3>
+        <div class="tr" style="font-size:15px">sounds like <b>${esc(l[5])}</b></div>
+        <div class="en">${l[6] ? "Joins on both sides." : "One of the seven letters that never joins to the left — the word visibly breaks after it."}</div>
+      </div>
+      <div style="margin-left:auto; text-align:right">
+        <div class="en" style="font-size:12px; color:var(--ink-3)">example</div>
+        <div><span class="fa" style="font-size:28px">${esc(l[7])}</span> ${sayBtn(l[7])}</div>
+        <div class="tr">${esc(l[8])}</div>
+        <div class="en" style="font-size:13px">${esc(l[9])}</div>
+      </div>
+    </div>
+    <div class="forms">
+      ${[["isolated", l[1]], ["initial", l[2]], ["medial", l[3]], ["final", l[4]]].map(([k, g]) =>
+        `<div class="form-cell"><span class="fg">${esc(g)}</span><span class="fl">${k}</span></div>`).join("")}
+    </div>
+    <div class="note">In <b>${esc(l[8])}</b> — ${faSpan(l[7])} — you can see the letter doing its job inside a real word. Cover the transliteration and try to read it aloud.</div>`;
+}
+$("#letter-grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-letter]"); if (!b) return;
+  const i = +b.dataset.letter;
+  selLetter = selLetter === i ? null : i;
+  renderLetters(); renderLetterDetail();
+  if (selLetter !== null) $("#letter-detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+
+/* ===================== RENDER: VOCAB ===================== */
+const THEMES = [...new Set(VOCAB.map(w => w[3]))];
+let vTheme = "all", vQuery = "";
+function renderThemeChips() {
+  $("#theme-chips").innerHTML = ["all", ...THEMES].map(t =>
+    `<button class="chip" data-theme="${t}" aria-pressed="${vTheme === t}">${t === "all" ? "all themes" : esc(t)}
+     <span style="opacity:.6">${t === "all" ? VOCAB.length : VOCAB.filter(w => w[3] === t).length}</span></button>`).join("");
+}
+function vocabShown() {
+  const q = vQuery.trim().toLowerCase();
+  return VOCAB.map((w, i) => ({ w, i })).filter(({ w }) =>
+    (vTheme === "all" || w[3] === vTheme) &&
+    (!q || w[0].includes(q) || w[1].toLowerCase().includes(q) || w[2].toLowerCase().includes(q)));
+}
+function renderVocab() {
+  const rows = vocabShown();
+  $("#vocab-list").innerHTML = rows.map(({ w, i }) => `
+    <div class="vrow">
+      ${faSpan(w[0])}
+      <span class="tr">${esc(w[1])}</span>
+      <span class="en">${esc(w[2])}</span>
+      <span class="acts">
+        <span class="theme">${esc(w[3])}</span>
+        ${sayBtn(w[0])}
+        <button class="iconbtn" data-star="V${i}" aria-pressed="${!!S.star["V" + i]}" title="Add to drill deck">${S.star["V" + i] ? "★" : "☆"}</button>
+      </span>
+    </div>`).join("") || `<div class="empty">Nothing matches “${esc(vQuery)}”.</div>`;
+  $("#vocab-count").textContent = `${rows.length} of ${VOCAB.length} words · ${starredOf("vocab").length} starred`;
+}
+$("#theme-chips").addEventListener("click", e => {
+  const c = e.target.closest("[data-theme]"); if (!c) return;
+  vTheme = c.dataset.theme; renderThemeChips(); renderVocab();
+});
+$("#vocab-search").addEventListener("input", e => { vQuery = e.target.value; renderVocab(); });
+$("#star-theme").addEventListener("click", () => {
+  const rows = vocabShown(); const allOn = rows.every(({ i }) => S.star["V" + i]);
+  rows.forEach(({ i }) => { if (allOn) delete S.star["V" + i]; else S.star["V" + i] = 1; });
+  save(); renderVocab(); refreshStats();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-star]"); if (!b) return;
+  const id = b.dataset.star;
+  if (S.star[id]) delete S.star[id]; else S.star[id] = 1;
+  save(); refreshStats();
+  if (id[0] === "V") renderVocab(); else renderPhrases();
+});
+
+/* ===================== RENDER: VERBS ===================== */
+let selVerb = null;
+function renderVerbs() {
+  $("#verb-grid").innerHTML = VERBS.map((v, i) => `
+    <button class="vbtn" data-verb="${i}" aria-pressed="${selVerb === i}">
+      <span>${faSpan(v.i)}</span>
+      <span class="meta"><span class="tr">${esc(v.it)}</span><span class="en" style="font-size:12.5px">${esc(v.e)}</span></span>
+    </button>`).join("");
+}
+function renderConj() {
+  const box = $("#conj");
+  if (selVerb === null) { box.hidden = true; return; }
+  const v = VERBS[selVerb], rows = conjugate(v);
+  const cell = ([fa, tr]) => `<td>${faSpan(fa)}<span class="tr">${esc(tr)}</span></td>`;
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="detail-top">
+      <div>
+        <h3>${esc(v.it)} <span class="fa" style="font-size:26px">${esc(v.i)}</span></h3>
+        <div class="en">${esc(v.e)}</div>
+      </div>
+      <div style="margin-left:auto" class="tr">
+        present stem ${faSpan(v.p)} <b>${esc(v.pt)}</b> · past stem ${faSpan(v.d)} <b>${esc(v.dt)}</b> ${sayBtn(v.i)}
+      </div>
+    </div>
+    <div class="scroll-x"><table>
+      <thead><tr><th>person</th><th>present</th><th>present negative</th><th>simple past</th><th>subjunctive</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr>
+        <td class="rowlabel">${faSpan(PERSONS[i][0])} ${esc(PERSONS[i][1])}<br><span style="text-transform:none; color:var(--ink-3)">${esc(PERSONS[i][2])}</span></td>
+        ${cell(r.pres)}${cell(r.neg)}${cell(r.past)}${cell(r.subj)}
+      </tr>`).join("")}</tbody>
+    </table></div>
+    <div class="note">The <b>subjunctive</b> is not exotic here — Persian needs it after می‌خواهم (I want to), می‌توانم (I can) and باید (must). ${faSpan("می‌خواهم " + rows[0].subj[0])} <span class="tr">mikhâham ${esc(rows[0].subj[1])}</span> — “I want to ${esc(v.e.replace(/^to /, ""))}”.</div>`;
+}
+$("#verb-grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-verb]"); if (!b) return;
+  const i = +b.dataset.verb; selVerb = selVerb === i ? null : i;
+  renderVerbs(); renderConj();
+  if (selVerb !== null) $("#conj").scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+function renderGrammar() {
+  $("#grammar-cards").innerHTML = GRAMMAR.map(g => `
+    <div class="gcard">
+      <h4>${esc(g.t)}</h4>
+      <p>${esc(g.b)}</p>
+      <div class="ex">${g.ex.map(x => `<div class="line">
+        <span>${faSpan(x[0])} <span class="tr">${esc(x[1])}</span></span>
+        <span class="en">${esc(x[2])}</span></div>`).join("")}</div>
+    </div>`).join("");
+}
+
+/* ===================== RENDER: PHRASES ===================== */
+let pQuery = "";
+function phrasesShown() {
+  const q = pQuery.trim().toLowerCase();
+  return PHRASES.map((g, gi) => ({
+    g, gi, items: g[2].map((p, i) => ({ p, id: "P" + gi + "_" + i }))
+      .filter(({ p }) => !q || p[0].includes(q) || p[1].toLowerCase().includes(q) || p[2].toLowerCase().includes(q))
+  })).filter(x => x.items.length);
+}
+function renderPhrases() {
+  const groups = phrasesShown();
+  $("#phrase-groups").innerHTML = groups.map(({ g, items }) => `
+    <div class="pgroup">
+      <h3>${esc(g[0])} ${faSpan(g[1])}</h3>
+      <div class="plist">${items.map(({ p, id }) => `
+        <div class="pcard">
+          <div class="toprow">
+            ${faSpan(p[0])}
+            <span style="display:flex; gap:2px">${sayBtn(p[0])}
+              <button class="iconbtn" data-star="${id}" aria-pressed="${!!S.star[id]}" title="Add to drill deck">${S.star[id] ? "★" : "☆"}</button></span>
+          </div>
+          <span class="tr">${esc(p[1])}</span>
+          <span class="en">${esc(p[2])}</span>
+          ${p[3] ? `<span class="hint">${esc(p[3])}</span>` : ""}
+        </div>`).join("")}</div>
+    </div>`).join("") || `<div class="empty">No phrase matches “${esc(pQuery)}”.</div>`;
+  const total = PHRASES.reduce((n, g) => n + g[2].length, 0);
+  $("#phrase-count").textContent = `${groups.reduce((n, g) => n + g.items.length, 0)} of ${total} phrases · ${starredOf("phrases").length} starred`;
+}
+$("#phrase-search").addEventListener("input", e => { pQuery = e.target.value; renderPhrases(); });
+$("#star-phrases").addEventListener("click", () => {
+  const ids = phrasesShown().flatMap(g => g.items.map(x => x.id));
+  const allOn = ids.every(id => S.star[id]);
+  ids.forEach(id => { if (allOn) delete S.star[id]; else S.star[id] = 1; });
+  save(); renderPhrases(); refreshStats();
+});
+</script>
+<script>
+/* ===================== DRILL ===================== */
+const SOURCES = [
+  { k: "letters",      label: "Letters",          ids: () => idsOf("letters") },
+  { k: "vocab-star",   label: "Starred words ★",  ids: () => starredOf("vocab") },
+  { k: "vocab-all",    label: "All words",        ids: () => idsOf("vocab") },
+  { k: "verbs",        label: "Verb meanings",    ids: () => idsOf("verbs") },
+  { k: "phrases-star", label: "Starred phrases ★",ids: () => starredOf("phrases") },
+  { k: "phrases-all",  label: "All phrases",      ids: () => idsOf("phrases") }
+];
+function renderSrcChips() {
+  const el = $("#src-chips"); if (!el) return;
+  el.innerHTML = SOURCES.map(s =>
+    `<button class="chip" data-src="${s.k}" aria-pressed="${S.prefs.src.includes(s.k)}">${esc(s.label)}
+     <span style="opacity:.6">${s.ids().length}</span></button>`).join("");
+  const p = pool();
+  $("#pool-count").textContent = p.length
+    ? `${p.length} card${p.length === 1 ? "" : "s"} ready${S.prefs.scope === "due" ? " (due now)" : " (cram)"}`
+    : "Pick at least one source — or star some words first.";
+}
+function pool() {
+  const ids = [...new Set(S.prefs.src.flatMap(k => (SOURCES.find(s => s.k === k) || { ids: () => [] }).ids()))];
+  return S.prefs.scope === "all" ? ids : ids.filter(isDue);
+}
+function setPref(key, val) { S.prefs[key] = val; save(); syncPrefChips(); renderSrcChips(); }
+function syncPrefChips() {
+  [["dir-chips", "dir", "dir"], ["mode-chips", "mode", "mode"], ["scope-chips", "scope", "scope"]]
+    .forEach(([id, attr, pref]) => $$(`#${id} .chip`).forEach(c =>
+      c.setAttribute("aria-pressed", c.dataset[attr] === S.prefs[pref])));
+}
+$("#src-chips").addEventListener("click", e => {
+  const c = e.target.closest("[data-src]"); if (!c) return;
+  const k = c.dataset.src, cur = S.prefs.src;
+  S.prefs.src = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
+  save(); renderSrcChips();
+});
+["dir", "mode", "scope"].forEach(pref => $(`#${pref}-chips`).addEventListener("click", e => {
+  const c = e.target.closest(`[data-${pref}]`); if (!c) return;
+  setPref(pref, c.dataset[pref]);
+}));
+
+let sess = null;
+function startDrill() {
+  const ids = pool();
+  if (!ids.length) { renderSrcChips(); return; }
+  sess = { queue: shuffle(ids.slice()), n: 0, total: ids.length, shown: false, ok: 0, miss: 0, locked: false };
+  $("#drill-setup").hidden = true; $("#stage").hidden = false;
+  drawCard();
+}
+function endDrill() {
+  const s = sess; sess = null;
+  $("#stage").hidden = true; $("#drill-setup").hidden = false;
+  refreshStats(); renderSrcChips();
+  if (s && s.ok + s.miss > 0) {
+    const pct = Math.round(100 * s.ok / (s.ok + s.miss));
+    $("#pool-count").textContent = `Last session: ${s.ok + s.miss} cards, ${pct}% first-try right.`;
+  }
+}
+function dirFor(card) {
+  return S.prefs.dir === "mixed" ? (Math.random() < .5 ? "fa-en" : "en-fa") : S.prefs.dir;
+}
+function frontOf(card, dir) {
+  if (card.src === "letters")
+    return dir === "fa-en"
+      ? { html: `<div class="prompt-fa">${esc(card.fa)}</div>`, kind: "which letter is this?" }
+      : { html: `<div class="prompt-en">${esc(card.tr)}</div><div class="tr" style="font-size:15px">sounds like ${esc(card.en)}</div>`, kind: "write the letter" };
+  return dir === "fa-en"
+    ? { html: `<div class="prompt-fa">${esc(card.fa)}</div>`, kind: card.kind + " · what does it mean?" }
+    : { html: `<div class="prompt-en">${esc(card.en)}</div>`, kind: card.kind + " · say it in Persian" };
+}
+function backOf(card) {
+  return `<div class="answer">
+    <span class="fa">${esc(card.fa)}</span>
+    <span class="tr">${esc(card.tr)}</span>
+    <span class="en">${esc(card.en)}</span>
+    <span>${sayBtn(card.fa)}</span>
+  </div>`;
+}
+function drawCard() {
+  if (!sess) return;
+  if (sess.n >= sess.queue.length) return finish();
+  const card = CARDS[sess.queue[sess.n]];
+  const dir = sess.dir = dirFor(card);
+  const f = frontOf(card, dir);
+  sess.shown = false; sess.locked = false;
+  const r = rec(card.id);
+  $("#card-kind").textContent = f.kind;
+  $("#card-pips").innerHTML = Array.from({ length: BOXES }, (_, i) =>
+    `<span class="pip ${r && r.box >= i ? "on" : ""}"></span>`).join("") +
+    `<span class="tr" style="margin-left:6px; font-size:11px">box ${r ? r.box + 1 : 1}</span>`;
+  $("#tally").innerHTML = `<b>${sess.n + 1}</b> / ${sess.queue.length} &nbsp;·&nbsp; right <b>${sess.ok}</b> &nbsp;·&nbsp; missed <b>${sess.miss}</b>`;
+
+  if (S.prefs.mode === "mc") {
+    $("#grades").hidden = true;
+    const same = idsOf(card.src).filter(k => k !== card.id);
+    const opts = shuffle([card.id, ...shuffle(same).slice(0, 3)]);
+    const label = id => dir === "fa-en" ? esc(CARDS[id].en) : `<span class="fa">${esc(CARDS[id].fa)}</span>`;
+    $("#face").innerHTML = `<div class="prompt-kind">${esc(f.kind)}</div>${f.html}
+      <div class="mc">${opts.map(id => `<button class="mcopt" data-opt="${id}">${label(id)}</button>`).join("")}</div>`;
+  } else {
+    sess.front = `<div class="prompt-kind">${esc(f.kind)}</div>${f.html}`;
+    $("#face").innerHTML = sess.front +
+      `<button class="btn btn-ghost" id="reveal">Show answer <span class="kbd">space</span></button>`;
+    $("#grades").hidden = true;
+  }
+}
+function reveal() {
+  if (!sess || sess.shown || S.prefs.mode === "mc") return;
+  const card = CARDS[sess.queue[sess.n]];
+  sess.shown = true;
+  $("#face").innerHTML = sess.front + backOf(card);
+  $("#grades").hidden = false;
+}
+function answer(g) {
+  if (!sess || sess.locked) return;
+  if (S.prefs.mode === "flip" && !sess.shown) return;
+  const card = CARDS[sess.queue[sess.n]];
+  grade(card.id, g);
+  if (g === 0) { sess.miss++; sess.queue.push(card.id); } else sess.ok++;
+  sess.n++;
+  drawCard();
+}
+function chooseMC(id) {
+  if (!sess || sess.locked) return;
+  const card = CARDS[sess.queue[sess.n]];
+  sess.locked = true;
+  const right = id === card.id;
+  $$("#face .mcopt").forEach(b => {
+    if (b.dataset.opt === card.id) b.classList.add("right");
+    else if (b.dataset.opt === id) b.classList.add("wrong");
+  });
+  $("#face").insertAdjacentHTML("beforeend", backOf(card));
+  grade(card.id, right ? 1 : 0);
+  if (right) sess.ok++; else { sess.miss++; sess.queue.push(card.id); }
+  sess.n++;
+  setTimeout(() => { if (sess) drawCard(); }, right ? 700 : 1500);
+}
+function finish() {
+  const s = sess, pct = s.ok + s.miss ? Math.round(100 * s.ok / (s.ok + s.miss)) : 0;
+  $("#grades").hidden = true;
+  $("#card-kind").textContent = "session complete";
+  $("#card-pips").innerHTML = ""; $("#tally").innerHTML = "";
+  $("#face").innerHTML = `<div class="empty">
+    <div class="prompt-en">${pct}% first try</div>
+    <div class="en">${s.ok} right · ${s.miss} missed · ${s.total} card${s.total === 1 ? "" : "s"} in the queue.
+    Missed cards are back in box one and will return today; the rest are scheduled forward.</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center">
+      <button class="btn btn-primary" id="again">Another round</button>
+      <button class="btn btn-ghost" id="back-setup">Back to setup</button>
+    </div></div>`;
+}
+$("#face").addEventListener("click", e => {
+  if (e.target.closest("#reveal")) return reveal();
+  const o = e.target.closest("[data-opt]"); if (o) return chooseMC(o.dataset.opt);
+  if (e.target.closest("#again")) { const p = pool(); sess = null; if (p.length) startDrill(); else endDrill(); return; }
+  if (e.target.closest("#back-setup")) return endDrill();
+  if (sess && S.prefs.mode === "flip" && !sess.shown) reveal();
+});
+$("#grades").addEventListener("click", e => {
+  const b = e.target.closest("[data-grade]"); if (b) answer(+b.dataset.grade);
+});
+$("#end-drill").addEventListener("click", endDrill);
+$("#start-drill").addEventListener("click", startDrill);
+$("#reset-progress").addEventListener("click", () => {
+  if (!confirm("Clear every box, schedule and star? This cannot be undone.")) return;
+  S.star = {}; S.srs = {}; save();
+  refreshStats(); renderVocab(); renderPhrases(); renderSrcChips();
+});
+document.addEventListener("keydown", e => {
+  if (!sess || $("#stage").hidden) return;
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "Escape") { e.preventDefault(); return endDrill(); }
+  if (e.key === " " || e.key === "Enter") {
+    e.preventDefault();
+    if (S.prefs.mode === "mc") { if (sess.locked) drawCard(); return; }
+    return sess.shown ? answer(1) : reveal();
+  }
+  if (S.prefs.mode === "flip" && sess.shown && ["1", "2", "3"].includes(e.key)) {
+    e.preventDefault(); answer(+e.key - 1);
+  }
+});
+
+/* ===================== TABS ===================== */
+const TABS = ["alphabet", "vocab", "verbs", "phrases", "drill"];
+function activate(name) {
+  if (!TABS.includes(name)) name = "alphabet";
+  TABS.forEach(t => {
+    $("#tab-" + t).setAttribute("aria-selected", t === name);
+    $("#p-" + t).hidden = t !== name;
+  });
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name);
+  if (name === "drill") renderSrcChips();
+}
+TABS.forEach(t => $("#tab-" + t).addEventListener("click", () => activate(t)));
+window.addEventListener("hashchange", () => activate(location.hash.slice(1)));
+
+function jumpDrill(srcs) {
+  S.prefs.src = srcs; save();
+  activate("drill"); renderSrcChips();
+  const p = pool();
+  if (p.length) startDrill();
+  else { $("#drill-setup").hidden = false; $("#stage").hidden = true; }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#drill-letters").addEventListener("click", () => jumpDrill(["letters"]));
+$("#drill-vocab").addEventListener("click", () => jumpDrill(starredOf("vocab").length ? ["vocab-star"] : ["vocab-all"]));
+$("#drill-verbs").addEventListener("click", () => jumpDrill(["verbs"]));
+$("#drill-phrases").addEventListener("click", () => jumpDrill(starredOf("phrases").length ? ["phrases-star"] : ["phrases-all"]));
+
+/* ===================== INIT ===================== */
+renderLetters(); renderLetterDetail();
+renderThemeChips(); renderVocab();
+renderVerbs(); renderGrammar();
+renderPhrases();
+syncPrefChips(); refreshStats();
+activate(location.hash.slice(1) || "alphabet");
+</script>
+</body>
+</html>
